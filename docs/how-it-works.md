@@ -32,31 +32,31 @@ Applied by `scripts/06-prepare.sh`, idempotently (already applied ones are detec
 
 | patch | what |
 |---|---|
-| `0001-camellia-disable-ViLTE-...` | by fieldmar (pull request #7): disables ViLTE so that the modem brings up IMS - fixes VoLTE |
-| `0002-camellia-ship-the-gold-connectivity-firmware` | by fieldmar (pull request #8): restores the "gold" Bluetooth/Wi-Fi firmware set (chosen by Sushrut1101 of dm700-devs in 2023 and shipped by crDroid 14, lost in the move to Android 16); fixes music dropping after a pause and the silent headset microphone |
 | `0003-camellia-include-ViPER4AndroidFX` | builds ViPER, registers its audio effect, SELinux `execmem` for the audio HAL; skipped with `WITH_VIPER=false` |
 | `0004-camellia-leave-out-liboemcrypto-Widevine-L3` | on by default (`WIDEVINE_L3=true`, switch off with `false`): leaves `liboemcrypto.so` out of the vendor files, so Widevine cannot reach the TEE and falls back to L3. DRM video apps then use the normal decoder instead of the broken secure one and play in SD |
-| `0005-camellia-let-the-hotspot-share-a-Wi-Fi-connection` | by fieldmar: optional (`HOTSPOT_REPEATER=true`): advertises one Wi-Fi chip mode with station + access point (`WIFI_HIDL_FEATURE_DUAL_INTERFACE`) so turning the hotspot on no longer turns Wi-Fi off - the phone shares its Wi-Fi connection (repeater). The chip is then powered through the driver-state path. Hotspot on 2.4 GHz only - connect the phone itself to a 2.4 GHz network too, otherwise the single radio keeps switching bands and the speed collapses |
-| `0006-camellia-patch-the-MTK-Codec2-HAL-dequeueBuffer-fence-leak` | by fieldmar: adds `codec2_mtk_dequeue_fence_leak.patch` to the device tree; `06-prepare.sh` applies it to `frameworks/av`. MediaTek's video decoder service leaks one file descriptor per displayed frame and crashes after about 18 minutes of video (YouTube Shorts jump to the next clip, players stop with `DEAD_OBJECT`). The patch waits on the buffer fence in the framework and hands the HAL none to leak |
+| `0005-camellia-let-the-hotspot-share-a-Wi-Fi-connection` | by fieldmar: the hotspot repeater (one Wi-Fi chip mode with station + access point, so turning the hotspot on no longer turns Wi-Fi off). It is part of the device tree since 23.2-20261207; the file is only used to **remove** it again with `HOTSPOT_REPEATER=false` |
 
 Optional patches follow their switch in both directions: switching one off and running
 `06-prepare.sh` again removes it from the device tree (a commit "Remove: ...").
 
-The pull requests are included as files so the build does not depend on them staying open on GitHub.
+Until December 2026 this folder also carried fieldmar's ViLTE (VoLTE) fix, the "gold" connectivity
+firmware list and the Codec2 video decoder fix. cristidclxvi merged all of them into the device tree
+with release 23.2-20261207, so they are no longer needed here.
 fieldmar's own branch (`camellian-23.2`) additionally carries a few stock modem files; they are not
 part of this builder, because I can only test without a SIM card.
 
 ### Required patches from the device tree
 
-The device tree ships 7 patches for Android projects (Bluetooth sniff subrating, Connectivity on
-kernel 4.14, FM radio, LiveDisplay, sensors, two Wi-Fi fixes). `06-prepare.sh` applies them.
+The device tree ships 10 patches for Android projects (three Bluetooth fixes, the Codec2 video
+decoder fix, FM radio, LiveDisplay, sensors, two Wi-Fi fixes and the hotspot following the Wi-Fi
+channel). `06-prepare.sh` applies them; a new patch without a target project in its list stops the
+script with an error, so nothing is silently left out.
 
 ### `patches/crdroid-16.0/` - replacements
 
-`connectivity_android16_on_kernel414.patch` replaces the device tree's version: crDroid already
-relaxed the 4.19/5.4 kernel checks in `packages/modules/Connectivity`, so those parts are dropped.
-What remains: no abort on 4.14 in `NetBpfLoad.cpp`, no reboot loop in `netbpfload.35rc`, and
-`SingleWriterBpfMap.java` tolerating `ENOTSUPP` for LPM_TRIE maps on pre-4.20 kernels.
+Currently none. A file here with the same name as a device tree patch replaces it for crDroid.
+(Until December 2026 this held a crDroid version of the Connectivity patch; the device tree dropped
+that patch with 23.2-20261207, because the kernel now has the needed BPF features backported.)
 
 ## Other steps in `06-prepare.sh`
 

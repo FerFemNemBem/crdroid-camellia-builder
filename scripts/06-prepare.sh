@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # 06-prepare.sh - prepare the synced source tree for a camellia build:
-#   A) device tree patches (patches/device/: VoLTE fix, gold connectivity firmware list, ViPER,
-#      optional Widevine L3)
-#   B) the 8 required patches in device/xiaomi/camellia/patches/ (the 8th arrives with device patch 0006 by fieldmar)
+#   A) device tree patches (patches/device/: ViPER, Widevine L3, switch for the hotspot repeater)
+#   B) the required patches in device/xiaomi/camellia/patches/ (10 since 23.2-20261207)
 #      (a file with the same name in patches/crdroid-16.0/ replaces the device tree version)
 #   C) the 8 "gold" connectivity firmware files, checked against the SHA-1 in proprietary-files.txt
 #   D) proprietary vendor files extracted from the stock MIUI ROM
@@ -52,19 +51,25 @@ done
 # ---------- B) required patches from the device tree ----------
 log "--- B) required patches ---"
 declare -A TARGET=(
+  [bluetooth_a2dp_reconnect_after_profile_drop]=packages/modules/Bluetooth
   [bluetooth_mtk_sniff_subrating]=packages/modules/Bluetooth
+  [bluetooth_mtk_stray_command_response]=packages/modules/Bluetooth
   [codec2_mtk_dequeue_fence_leak]=frameworks/av
-  [connectivity_android16_on_kernel414]=packages/modules/Connectivity
   [fmradio_rds_lp64_struct]=packages/apps/FMRadio
   [livedisplay_sysfs_se_value]=hardware/lineage/interfaces
   [sensors_multihal_vendor_type]=hardware/interfaces
   [wifi_countrycode_chip_fallback]=packages/modules/Wifi
   [wifi_mtk_configurechip_quirk]=packages/modules/Wifi
+  [wifi_softap_share_sta_channel]=packages/modules/Wifi
 )
+# a new patch in the device tree without a target project would silently be missing from the build
+for pf in "$DT"/patches/*.patch; do
+  p=$(basename "$pf" .patch); [ -n "${TARGET[$p]+x}" ] || fail "new patch in the device tree without a target project: $p (add it to TARGET)"
+done
 for p in $(printf '%s\n' "${!TARGET[@]}" | sort); do
   pf=$DT/patches/$p.patch; repo=$SRC/${TARGET[$p]}
   if [ -f "$CCB_ROOT/patches/crdroid-16.0/$p.patch" ]; then pf=$CCB_ROOT/patches/crdroid-16.0/$p.patch; log "(crDroid replacement for $p)"; fi
-  [ -f "$pf" ] || { fail "patch $p missing in the device tree"; continue; }
+  [ -f "$pf" ] || { log "note: $p is no longer in the device tree - remove it from TARGET"; continue; }
   [ -d "$repo" ] || { fail "project ${TARGET[$p]} missing"; continue; }
   if git -C "$repo" apply --reverse --check "$pf" 2>/dev/null; then log "already applied: $p"; continue; fi
   if git -C "$repo" apply --check "$pf" 2>/tmp/ccb-err; then

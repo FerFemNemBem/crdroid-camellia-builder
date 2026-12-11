@@ -17,7 +17,7 @@ Pipeline (each step is a script in `scripts/`, all idempotent):
 | download | `03-download.sh` | stock MIUI 14 Global recovery ZIP (MD5), optional MindTheGapps (SHA-256) | 10-30 min |
 | sync | `04-sync.sh [--known-good TAG]` | `repo init` crDroid 16.0, local manifest, `repo sync -c -d ...` in a retry loop, saves `repo manifest -r` to `$SRC/.ccb-source-state.xml` | 45 min - 3 h |
 | keys | `05-keys.sh` | own keys via `development/tools/make_key`, `keys.mk` incl. Bluetooth line, encrypted backup | minutes |
-| prepare | `06-prepare.sh` | A) device patches, B) 8 required patches (+replacements), C) gold firmware, D) `extract-files.py`, E) updater URL, F) signing check | 5-15 min |
+| prepare | `06-prepare.sh` | A) device patches, B) required patches from the device tree (+replacements; new ones need a TARGET entry), C) gold firmware, D) `extract-files.py`, E) updater URL, F) signing check | 5-15 min |
 | build | `07-build.sh` | `lunch lineage_camellia-bp4a-userdebug && m bacon`, copies ZIP/boot.img/state to `$BUILDS_DIR/<date-time>/` | 3-4 h first, 7-15 min later |
 | publish | `08-publish.sh [-n]` | JSON for the crDroid updater, rsync ZIP then JSON, verify over HTTP, keep `OTA_KEEP` | minutes |
 
@@ -34,7 +34,8 @@ First questions when helping: which step failed, the last ~50 lines of `$LOG_DIR
 |---|---|---|
 | sync: `429` / `RESOURCE_EXHAUSTED` | server rate limit | retry loop handles it; lower `SYNC_JOBS` |
 | build: CellBroadcastReceiver, missing `CellBroadcastMetrics` constants | AOSP CellBroadcastService instead of the LineageOS fork (crDroid before 12.14) | crDroid >= 12.14 ships the fork; the local manifest no longer replaces it (removed 2026-11-19). If it ever comes back: `remove-project` (path, `optional="true"`) + `project` with the fork in the local manifest |
-| prepare B: connectivity patch does not apply | crDroid already relaxed the 4.19/5.4 checks | `patches/crdroid-16.0/connectivity_android16_on_kernel414.patch` replaces it (same file name = replacement) |
+| prepare B: "new patch in the device tree without a target project" | upstream added a patch | add it to `TARGET` in `06-prepare.sh` (project = the path in the patch header / device tree `patches/README.md`) |
+| prepare B: a device tree patch does not apply to crDroid | crDroid changed the project | put an adapted copy as `patches/crdroid-16.0/<same name>.patch` (used instead) |
 | `wifi.cfg: SapCheckPmkidInDriver Nx` | extract-utils restores the already fixed pinned file and re-applies the fixup | `06` deletes `wifi.cfg` before extracting; count must be 1 |
 | a check reports "not found" although the commit is there | `git log | grep -q` + `pipefail` = SIGPIPE | use `grep -xF ... >/dev/null`, never `grep -q` at the end of a pipe |
 | folded `Subject:` lines break patch detection | long subjects wrap in format-patch | `patch_subject()` in `lib.sh` joins them |
@@ -71,9 +72,9 @@ Look for `FATAL`, `Abort message`, `No match for app`, `avc: denied`, `has died`
    Own device patches (`patches/device/`): apply, fix, `git format-patch -1`, replace the file,
    keep the subject (used for idempotency).
 5. Verify against fresh upstream: clone the project at the branch (`--depth 1`), `git apply --check`
-   in order 0001, 0002, 0003; then run `06-prepare.sh` twice (second run must say "already applied").
-6. If pull requests #7/#8 get merged upstream, `06` detects them (subject or reverse check) and skips;
-   the files can then be removed from `patches/device/`.
+   in order (0003, 0004; 0005 with `git apply -R --check`); then run `06-prepare.sh` twice (second run must say "already applied").
+6. When upstream merges one of our device patches, `06` detects it (subject or reverse check) and skips;
+   remove the file from `patches/device/` then (done in December 2026 for ViLTE, gold, Codec2).
 
 ## 4. Procedure: upstream changes
 
