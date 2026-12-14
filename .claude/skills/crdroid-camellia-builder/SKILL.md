@@ -106,6 +106,12 @@ Only after a build was installed and tested on a phone:
 may change), re-check every patch, a new source tree (~250 GB). Main risk: kernel 4.14 and the
 eBPF requirements of the newer Connectivity module. Treat it as a separate project; keep 16.0 working.
 
+Planned layout once Android 17 is built and tested (decided 2026-12-14): two maintained branches,
+`android-16` (crDroid 12 / 16.0) and `android-17` (crDroid 13 / 17.0), both updated in parallel and both
+with current example images. `main` follows the newest Android version. Release tags: v1.x = Android 16,
+v2.x = Android 17. Docs (README, install-example, flash) per branch; `update.sh` must check its own branch.
+cristidclxvi's base for 17: branch lineage-24.0 (device, kernel, kernel modules), first release 24.0-20261210.
+
 ## 7. Editing checklist
 
 - variables in `lib.sh` + `config.env.example`, docs updated, English, ASCII
