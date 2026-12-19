@@ -12,7 +12,7 @@ param([switch]$Restart, [string]$Distro, [string]$Location)
 $ErrorActionPreference = 'Continue'
 $env:WSL_UTF8 = '1'
 $Root   = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$Rootfs = 'https://cloud-images.ubuntu.com/wsl/noble/current/ubuntu-noble-wsl-amd64-wsl.rootfs.tar.gz'
+$UbuntuBase = 'https://releases.ubuntu.com/noble'   # newest Ubuntu 24.04 WSL image + SHA256SUMS
 function Finish($code) { Read-Host 'Press Enter to close this window'; exit $code }
 function Distros { (& wsl.exe -l -q 2>$null) -replace "`0", '' | ForEach-Object { $_.Trim() } | Where-Object { $_ } }
 function Step($t) { Write-Host ''; Write-Host "=== $t ===" -ForegroundColor Green }
@@ -105,8 +105,28 @@ else {
         $a = Read-Host "Only $free GB free on $(Split-Path $Location -Qualifier) (about 350 GB needed). Continue anyway? (y/N)"
         if ($a -ne 'y') { Finish 1 }
     }
-    $tar = Join-Path $Location 'ubuntu-noble-wsl-amd64-wsl.rootfs.tar.gz'
-    if (-not (Test-Path $tar)) { Write-Host 'Downloading Ubuntu 24.04 ...'; $ProgressPreference = 'SilentlyContinue'; Invoke-WebRequest -Uri $Rootfs -OutFile $tar -UseBasicParsing }
+    # the newest Ubuntu 24.04 WSL image (ubuntu-24.04.x-wsl-amd64.wsl, a tar archive), checked against SHA256SUMS
+    $ProgressPreference = 'SilentlyContinue'
+    $img = $null
+    try {
+        $sums = (Invoke-WebRequest -Uri "$UbuntuBase/SHA256SUMS" -UseBasicParsing).Content
+        if ($sums -is [byte[]]) { $sums = [Text.Encoding]::ASCII.GetString($sums) }
+        $img = ($sums -split "`r?`n") | ForEach-Object {
+            if ($_ -match '^([0-9a-f]{64}) \*?(ubuntu-(24\.04(\.\d+)?)-wsl-amd64\.wsl)\s*$') {
+                [pscustomobject]@{ Hash = $Matches[1]; Name = $Matches[2]; Ver = [version]$Matches[3] }
+            }
+        } | Sort-Object Ver -Descending | Select-Object -First 1
+    } catch { Write-Host $_.Exception.Message -ForegroundColor Red }
+    if (-not $img) { Write-Host "Could not find the Ubuntu 24.04 WSL image on $UbuntuBase" -ForegroundColor Red; Finish 1 }
+    $tar = Join-Path $Location $img.Name
+    if (-not ((Test-Path $tar) -and (Get-FileHash $tar -Algorithm SHA256).Hash -eq $img.Hash)) {
+        Write-Host "Downloading $($img.Name) (about 400 MB) ..."
+        Invoke-WebRequest -Uri "$UbuntuBase/$($img.Name)" -OutFile $tar -UseBasicParsing
+        if (-not ((Test-Path $tar) -and (Get-FileHash $tar -Algorithm SHA256).Hash -eq $img.Hash)) {
+            Write-Host 'The Ubuntu image is incomplete or damaged - start build-all.bat again.' -ForegroundColor Red
+            Remove-Item $tar -ErrorAction SilentlyContinue; Finish 1
+        }
+    }
     & wsl.exe --import $Distro $Location $tar --version 2
     if (-not ((Distros) -contains $Distro)) { Write-Host 'Creating the distribution failed.' -ForegroundColor Red; Finish 1 }
     Remove-Item $tar -ErrorAction SilentlyContinue
