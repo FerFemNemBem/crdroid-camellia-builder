@@ -5,7 +5,7 @@
 | | minimum | recommended |
 |---|---|---|
 | CPU | 8 threads | 16 threads or more |
-| RAM | 32 GB | 64 GB |
+| RAM | 32 GB (the PC then does nothing else while building) | 64 GB |
 | swap | 64 GB (Android 17's build analysis alone needs ~46 GB) | 64 GB |
 | free disk space | ~350 GB for the source tree and cache, ~15 GB for the results | an SSD; a hard disk works but is very slow |
 | operating system | Ubuntu 24.04 (native) | or Windows 10/11 with WSL2 |

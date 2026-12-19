@@ -51,9 +51,11 @@ Write-Host 'installed'
 Step 'WSL memory (.wslconfig)'
 $ramGB = [math]::Floor((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
 # leave Windows at least 16 GB (and never give WSL more than 80 %): otherwise Windows runs out of
-# memory during the build, becomes unusable and may kill the WSL VM (lost writes, damaged disk)
-$memGB = [math]::Min([math]::Floor($ramGB * 0.8), $ramGB - 16)
-if ($memGB -lt 16) { $memGB = [math]::Floor($ramGB * 0.5) }
+# memory during the build, becomes unusable and may kill the WSL VM (lost writes, damaged disk).
+# Smaller PCs (less than 48 GB, e.g. a 32 GB laptop): Windows keeps 8 GB - the PC is then busy with
+# the build only - and a bigger swap makes up for the missing RAM.
+if ($ramGB -ge 48) { $memGB = [math]::Min([math]::Floor($ramGB * 0.8), $ramGB - 16) }
+else { $memGB = $ramGB - 8; $SwapGB = [math]::Max($SwapGB, 32) }
 $want = [ordered]@{ memory = "${memGB}GB"; processors = "$([Environment]::ProcessorCount)"; swap = "${SwapGB}GB" }
 $cfg  = Join-Path $env:USERPROFILE '.wslconfig'
 $old  = if (Test-Path $cfg) { @(Get-Content $cfg) } else { @() }
@@ -87,7 +89,8 @@ if ((($old -join "`n").Trim()) -ne (($new -join "`n").Trim())) {
         if ($a -eq 'y') { & wsl.exe --shutdown }
     }
 } else { Write-Host 'already fine' }
-if ($ramGB -lt 32) { Write-Host "WARNING: only $ramGB GB RAM - the build will be very slow or fail (docs/requirements.md)." -ForegroundColor Yellow }
+if ($ramGB -lt 30) { Write-Host "WARNING: only $ramGB GB RAM - the build will be very slow or fail (docs/requirements.md)." -ForegroundColor Yellow }
+elseif ($ramGB -lt 48) { Write-Host "NOTE: $ramGB GB RAM - the build works but takes longer; do not use the PC for anything else while it runs." -ForegroundColor Yellow }
 
 # ---------- 3) distribution ----------
 Step "WSL distribution '$Distro'"

@@ -39,6 +39,10 @@ processors=16
 swap=64GB
 ```
 
+**PCs with less than 48 GB RAM** (for example a 32 GB laptop): `build-all.bat` leaves Windows only
+8 GB, gives WSL the rest (~24 GB) and at least 32 GB swap; the number of parallel jobs is limited to
+one per 2 GB RAM. The build works but takes clearly longer, and the PC should do nothing else meanwhile.
+
 The swap file (`swap.vhdx`) lives in your Windows temp folder on C: and grows while the build needs
 it - keep enough space free there, or move it with `swapFile=D:\\WSL\\swap.vhdx` in the same section.
 
