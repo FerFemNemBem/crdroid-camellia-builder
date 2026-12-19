@@ -17,7 +17,7 @@ T=$(nproc); RAM=$(free -g | awk '/Mem:/{print $2}'); SWAP=$(free -g | awk '/Swap
 [ "$T" -ge 8 ] && ok "$T CPU threads" || bad "$T CPU threads (8+ needed, 16+ recommended)"
 if [ "$RAM" -ge 60 ]; then ok "$RAM GB RAM"; elif [ "$RAM" -ge "$MIN_RAM_GB" ]; then hint "$RAM GB RAM - works, 64 GB is faster"
 else bad "$RAM GB RAM (at least $MIN_RAM_GB GB; on WSL raise 'memory=' in .wslconfig)"; fi
-[ "$SWAP" -ge 8 ] && ok "$SWAP GB swap" || hint "$SWAP GB swap - 16 GB recommended"
+[ "$SWAP" -ge "$MIN_SWAP_GB" ] && ok "$SWAP GB swap" || hint "$SWAP GB swap - $MIN_SWAP_GB GB recommended (swap= in .wslconfig)"
 
 mkdir -p "$WORK_DIR" "$OUTPUT_DIR" 2>/dev/null
 if is_wsl && [[ $(realpath -m "$WORK_DIR") == /mnt/* ]]; then
@@ -41,7 +41,7 @@ done
 [ "$SIGNING" = test ] && hint "SIGNING=test: public test keys. For daily use / OTA set SIGNING=own BEFORE the first installation (docs/signing.md)"
 log "--- settings ---"
 log "  WORK_DIR=$WORK_DIR  OUTPUT_DIR=$OUTPUT_DIR  JOBS=$JOBS  SYNC_JOBS=$SYNC_JOBS"
-log "  SIGNING=$SIGNING  WITH_VIPER=$WITH_VIPER  WITH_GAPPS=$WITH_GAPPS  WIDEVINE_L3=$WIDEVINE_L3  HOTSPOT_REPEATER=$HOTSPOT_REPEATER  OTA_URL=${OTA_URL:-(none)}"
+log "  Android $ANDROID_VERSION (crDroid $CRDROID_BRANCH)  SIGNING=$SIGNING  WITH_GAPPS=$WITH_GAPPS  WIDEVINE_L3=$WIDEVINE_L3  OTA_URL=${OTA_URL:-(none)}"
 if [ $ERR = 0 ]; then log "=== All checks passed - continue with scripts/03-download.sh ==="
 else log "=== Some checks FAILED - see above ==="; fi
 exit $ERR

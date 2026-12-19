@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# 04-sync.sh - download (first run) or update the crDroid 16.0 source tree plus the camellia parts.
+# 04-sync.sh - download (first run) or update the crDroid source tree ($CRDROID_BRANCH) plus the camellia parts.
 # Takes 1-3 hours the first time (about 150 GB). Run it inside tmux; it can be interrupted
 # and restarted at any time.
 #   bash scripts/04-sync.sh                      latest state (default)
-#   bash scripts/04-sync.sh --known-good v1.0    exact state of a tagged, tested build
+#   bash scripts/04-sync.sh --known-good <tag>   exact state of a tagged, tested build (tags: git tag -l)
 # A sync resets every project to its upstream state; scripts/06-prepare.sh re-applies all patches.
 set -uo pipefail
 . "$(dirname "$0")/lib.sh"
@@ -33,7 +33,7 @@ if [ -n "$KG" ]; then
   rm -f .repo/local_manifests/camellia.xml
   SYNC_ARGS="-m $(printf %q "$PINNED")"
 else
-  cp "$CCB_ROOT/manifests/crdroid-16.0/camellia.xml" .repo/local_manifests/camellia.xml
+  cp "$MANIFEST" .repo/local_manifests/camellia.xml
   SYNC_ARGS=""
 fi
 

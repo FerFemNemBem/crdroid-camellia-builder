@@ -11,18 +11,12 @@ kernel. This builder adds the parts needed to build all of that as crDroid.
 
 | project | why |
 |---|---|
-| `cristidclxvi/android_device_xiaomi_camellia` | device tree: partitions, HALs, SELinux, the list of proprietary files, the 8 required patches |
+| `cristidclxvi/android_device_xiaomi_camellia` (`lineage-23.2`) | device tree: partitions, HALs, SELinux, the list of proprietary files, the 10 required patches |
 | `cristidclxvi/android_kernel_xiaomi_camellia` | kernel 4.14 with backports |
 | `cristidclxvi/android_kernel_modules_xiaomi_camellia` | Wi-Fi, Bluetooth and other drivers for that kernel |
 | `LineageOS/android_hardware_mediatek`, `_device_mediatek_sepolicy_vndr`, `_hardware_xiaomi` | shared MediaTek / Xiaomi code |
 | `cristidclxvi/android_vendor_mediatek_ims` | MediaTek IMS (VoLTE), pinned to a known commit |
 | AOSP `prebuilts/clang/host/linux-x86` at `android-12.1.0_r27` | clang r383902, the compiler the kernel needs |
-| `TogoFire/packages_apps_ViPER4AndroidFX` | ViPER4AndroidFX |
-
-Up to crDroid 12.13 the local manifest also replaced 9 projects (CellBroadcastService, Telephony,
-Iwlan, NeuralNetworks, keymint, aac, tremolo, hplip, broadcom wlan) with the LineageOS forks, because
-crDroid still used the plain AOSP versions (without the CellBroadcastService fork the build failed).
-Since crDroid 12.14 crDroid's own manifest uses these forks, so the replacements were removed.
 
 ## Patches
 
@@ -32,18 +26,15 @@ Applied by `scripts/06-prepare.sh`, idempotently (already applied ones are detec
 
 | patch | what |
 |---|---|
-| `0003-camellia-include-ViPER4AndroidFX` | builds ViPER, registers its audio effect, SELinux `execmem` for the audio HAL; skipped with `WITH_VIPER=false` |
-| `0004-camellia-leave-out-liboemcrypto-Widevine-L3` | on by default (`WIDEVINE_L3=true`, switch off with `false`): leaves `liboemcrypto.so` out of the vendor files, so Widevine cannot reach the TEE and falls back to L3. DRM video apps then use the normal decoder instead of the broken secure one and play in SD |
-| `0005-camellia-let-the-hotspot-share-a-Wi-Fi-connection` | by fieldmar: the hotspot repeater (one Wi-Fi chip mode with station + access point, so turning the hotspot on no longer turns Wi-Fi off). It is part of the device tree since 23.2-20261207; the file is only used to **remove** it again with `HOTSPOT_REPEATER=false` |
+| `0001-camellia-leave-out-liboemcrypto-Widevine-L3` | on by default (`WIDEVINE_L3=true`, switch off with `false`): leaves `liboemcrypto.so` out of the vendor files, so Widevine cannot reach the TEE and falls back to L3. DRM video apps then use the normal decoder instead of the broken secure one and play in SD |
 
-Optional patches follow their switch in both directions: switching one off and running
-`06-prepare.sh` again removes it from the device tree (a commit "Remove: ...").
+The patch follows its switch in both directions: switching it off and running `06-prepare.sh` again
+removes it from the device tree (a commit "Remove: ...").
 
-Until December 2026 this folder also carried fieldmar's ViLTE (VoLTE) fix, the "gold" connectivity
-firmware list and the Codec2 video decoder fix. cristidclxvi merged all of them into the device tree
-with release 23.2-20261207, so they are no longer needed here.
-fieldmar's own branch (`camellian-23.2`) additionally carries a few stock modem files; they are not
-part of this builder, because I can only test without a SIM card.
+fieldmar's fixes (ViLTE/VoLTE, the "gold" connectivity firmware list, the hotspot repeater and the Codec2
+video decoder fix) are part of cristidclxvi's device tree, so they need no patch here. fieldmar's own
+branch additionally carries a few stock modem files; they are not part of this builder, because I can
+only test without a SIM card.
 
 ### Required patches from the device tree
 
@@ -52,19 +43,13 @@ decoder fix, FM radio, LiveDisplay, sensors, two Wi-Fi fixes and the hotspot fol
 channel). `06-prepare.sh` applies them; a new patch without a target project in its list stops the
 script with an error, so nothing is silently left out.
 
-### `patches/crdroid-16.0/` - replacements
-
-Currently none. A file here with the same name as a device tree patch replaces it for crDroid.
-(Until December 2026 this held a crDroid version of the Connectivity patch; the device tree dropped
-that patch with 23.2-20261207, because the kernel now has the needed BPF features backported.)
-
 ## Other steps in `06-prepare.sh`
 
 - **gold firmware**: the 8 `soc2_2_*` connectivity firmware files are not in the stock ROM; they are
   downloaded from crDroid's camellia vendor repository and checked against the SHA-1 values in the
   device tree's `proprietary-files.txt`.
 - **vendor files**: `extract-files.py` extracts ~1300 proprietary files from the stock MIUI 14
-  recovery ROM. `wifi.cfg` is removed first, otherwise its fixup line would be appended on every run.
+  recovery ROM. `wifi.cfg` gets the line `SapCheckPmkidInDriver 0` (WPA3 hotspot clients); the script checks it is there exactly once.
 - **updater**: only with `OTA_URL` (see [ota-server.md](ota-server.md)).
 - **signing**: checks that own keys (with the Bluetooth line) are installed, or none with `SIGNING=test`.
 

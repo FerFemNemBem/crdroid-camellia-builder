@@ -134,13 +134,10 @@ and run the step again. The build itself does not depend on it: all patches are 
 cannot handle Android's UI and video on Vulkan (found by fieldmar). Set it back to the default
 (OpenGL); this ROM never turns Vulkan on by itself.
 
-**ViPER app missing** - `WITH_VIPER=false`, or `packages/apps/ViPER4AndroidFX` was not synced
-(the build stops with an error in that case). Sync again.
-
 **Sideload stops at 47 %** - normal. The phone shows the real result.
 
 **Updater says "The update check failed. Try again later"** - normal without an own OTA server
-(`OTA_URL` empty, also in the example build): there are no official crDroid builds for camellia.
+(`OTA_URL` empty, also in the ready-made build): there are no official crDroid builds for camellia.
 Update by sideloading, see [flash.md](flash.md#updating-later).
 
 **`08-publish.sh` cannot reach the OTA server by name, although `ping` to its IP works** - a VPN on
@@ -151,12 +148,11 @@ again - no rebuild needed. The phone is not affected, it asks the router itself.
 **OTA download on the phone is slow** - the updater of crDroid 12.14 and later downloads over several
 connections at once (setting in the updater); older updaters use one connection.
 
-**Hotspot repeater (`HOTSPOT_REPEATER=true`) is very slow, even with no device connected** - the
-chip has a single radio; when the hotspot and the Wi-Fi connection use different channels it has to
-switch between them all the time (in my test with a build from November 2026: 30 -> 4 Mbit/s with the
-phone on 5 GHz). Since the device tree release 23.2-20261207 the hotspot follows the channel of the
-Wi-Fi connection, which should solve this. If it is still slow, connect the phone to a **2.4 GHz**
-network (on many routers: give the 2.4 GHz band its own network name).
+**Hotspot: devices cannot connect, or it is very slow** - the chip has a single radio, so the hotspot
+runs on the channel of the phone's own Wi-Fi connection. If your router uses a 5 GHz DFS channel
+(52-144), devices may see the hotspot but cannot connect. Connect the phone to a **2.4 GHz** network
+(on many routers: give the 2.4 GHz band its own network name) - then the hotspot works at normal speed
+(tested: about half of the phone's own Wi-Fi speed arrives at the connected laptop).
 
 **Updater finds nothing** - the installed build is the newest (expected), `os_sdk_level` is missing
 in the JSON (use `08-publish.sh`), the URL in the build differs from `OTA_URL` (build and install

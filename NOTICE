@@ -13,23 +13,19 @@ Credits - this build would not exist without:
   * dm700-devs    - the original camellia device tree everything is based on (power HAL,
                     sepolicy, init files, overlays, build scaffolding)
                     https://github.com/dm700-devs/device_xiaomi_camellia
-  * cristidclxvi  - Android 16 port: the patches that let Android 16 run on the 4.14 kernel,
+  * cristidclxvi  - port to current Android: the patches that let it run on the 4.14 kernel,
                     one build for all models, hardware fixes, kernel and kernel modules
                     https://github.com/cristidclxvi
   * Sushrut1101   - (dm700-devs) chose the "gold" connectivity firmware in 2023
   * fieldmar      - ViLTE/VoLTE fix and restoring the "gold" connectivity firmware, which also
                     fixes the Bluetooth headset microphone, the hotspot repeater mode and the
-                    video decoder fence leak (all in cristidclxvi's device tree since 23.2-20261207;
-                    patches/device/0005-* is still used to switch the hotspot repeater off)
+                    video decoder fence leak (all in cristidclxvi's device tree)
                     https://github.com/fieldmar/android_device_xiaomi_camellia
   * MiCode        - (Xiaomi) the camellia kernel source drop
   * crDroid       - https://github.com/crdroidandroid
   * LineageOS     - https://github.com/LineageOS
-  * TogoFire      - ViPER4AndroidFX integration
-                    https://github.com/TogoFire/packages_apps_ViPER4AndroidFX
   * MindTheGapps  - optional Google apps package
                     https://github.com/MindTheGapps
 
-patches/device/0005-* is authored by fieldmar; the other patches in this
-repository are derived from the device tree, LineageOS or AOSP and are provided under
+The patches in this repository are derived from the device tree, LineageOS or AOSP and are provided under
 the license of the project they apply to (Apache License 2.0).

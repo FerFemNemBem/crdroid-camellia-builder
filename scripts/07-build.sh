@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 07-build.sh - build crDroid for camellia and copy the result to $OUTPUT_DIR/builds/<date-time>/.
-# First build: 2-4 hours. Later builds are much faster thanks to ccache. Run it inside tmux.
+# First build: 3-5 hours. Later builds are much faster thanks to ccache. Run it inside tmux.
 #   bash scripts/07-build.sh
 set -uo pipefail
 . "$(dirname "$0")/lib.sh"
@@ -35,7 +35,7 @@ git -C "$SRC/device/xiaomi/camellia" log --oneline -8 > "$D/device-tree.txt"
 [ -f "$SOURCE_STATE" ] && cp "$SOURCE_STATE" "$D/source-state.xml"
 { echo "builder: $(git -C "$CCB_ROOT" describe --tags --always --dirty 2>/dev/null || echo unknown)"
   echo "known-good: $(cat "$KNOWN_GOOD_MARK" 2>/dev/null || echo no)"
-  echo "signing: $SIGNING   viper: $WITH_VIPER   widevine_l3: $WIDEVINE_L3   hotspot_repeater: $HOTSPOT_REPEATER   ota: ${OTA_URL:-none}"; } > "$D/build-info.txt"
+  echo "android: $ANDROID_VERSION (crDroid $CRDROID_BRANCH)   signing: $SIGNING   widevine_l3: $WIDEVINE_L3   ota: ${OTA_URL:-none}"; } > "$D/build-info.txt"
 log "result: $D"
 cat "$D/sha256sums.txt" | tee -a "$LOG"
 ccache -s 2>/dev/null | grep -iE "hits|size" | tee -a "$LOG"

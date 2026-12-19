@@ -39,10 +39,10 @@ else
   fi
 fi
 
-# --- 2) MindTheGapps for Android 16 (optional) ---
+# --- 2) MindTheGapps for Android $ANDROID_VERSION (optional) ---
 if is_true "$WITH_GAPPS"; then
-  log "Looking up the latest MindTheGapps 16.0.0 arm64 release ..."
-  rel=$(curl -fsSL "https://api.github.com/repos/MindTheGapps/16.0.0-arm64/releases/latest")
+  log "Looking up the latest $GAPPS_REPO release ..."
+  rel=$(curl -fsSL "https://api.github.com/repos/$GAPPS_REPO/releases/latest")
   url=$(printf '%s' "$rel" | python3 -c 'import json,sys; a=json.load(sys.stdin)["assets"]; print(next(x["browser_download_url"] for x in a if x["name"].endswith(".zip")))' 2>/dev/null)
   sumurl=$(printf '%s' "$rel" | python3 -c 'import json,sys; a=json.load(sys.stdin)["assets"]; print(next(x["browser_download_url"] for x in a if x["name"].endswith(".sha256sum")))' 2>/dev/null)
   if [ -z "$url" ] || [ -z "$sumurl" ]; then

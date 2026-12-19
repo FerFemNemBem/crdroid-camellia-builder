@@ -1,8 +1,18 @@
-# crdroid-camellia-builder
+# crdroid-camellia-builder - Android 16 (crDroid 12)
 
 Build **crDroid 12 (Android 16)** yourself for the **Redmi Note 10 5G / POCO M3 Pro 5G**
-(codename `camellia` / `camellian`, MediaTek Dimensity 700) - on Ubuntu 24.04 or Windows with WSL2,
-step by step, optionally signed with your own keys and with updates from your own OTA server.
+(codename `camellia` / `camellian`, MediaTek Dimensity 700) - on Windows 10/11 with one double-click,
+or on Ubuntu 24.04 - optionally signed with your own keys and with updates from your own OTA server.
+
+> [!NOTE]
+> **This is the `android-16` branch.** The repository has one branch per Android version:
+>
+> | Branch | ROM | Base |
+> |---|---|---|
+> | **`android-16`** (this one) | crDroid 12 (Android 16) | LineageOS 23.2, device tree `lineage-23.2` |
+> | [`android-17`](https://github.com/FerFemNemBem/crdroid-camellia-builder/tree/android-17) | crDroid 13 (Android 17) | LineageOS 24.0, device tree `lineage-24.0` |
+>
+> Each branch is complete on its own. Pick one and use only that branch.
 
 > [!WARNING]
 > **No warranty. Use at your own risk.**
@@ -23,20 +33,20 @@ step by step, optionally signed with your own keys and with updates from your ow
 > reaction: this is a hobby project without guaranteed support, and there may be months in which I
 > do not look in at all - so an answer may take a while.
 
-## Just want to try it? There is a ready-made example build
+## Just want to try it? There is a ready-made build
 
-If you want to see what this guide produces before spending hours on building, take the
-**example build** from the [Releases](https://github.com/FerFemNemBem/crdroid-camellia-builder/releases)
-page: crDroid 12.14 (Android 16, security patch November 2026), built exactly with this guide and
-the default settings (test keys, ViPER4AndroidFX, Widevine L3), installed and tested on my phone.
+If you want to see what this guide produces before spending hours on building, take the ready-made
+build of this branch from the [Releases](https://github.com/FerFemNemBem/crdroid-camellia-builder/releases)
+page (tag `android16-r…`): built exactly with this branch and the default settings (public test keys,
+Widevine L3), installed and tested on my phone.
 
 **Complete installation guide - from unlocking the bootloader to the first start, for Windows and
 Linux: [docs/install-example.md](docs/install-example.md)**
 
 > [!IMPORTANT]
-> The example build is a **snapshot to try things out**. It will **not get regular updates** - for
-> current security patches, build it yourself with this repository (switching from the example
-> build to your own build with test keys works without erasing your data).
+> The ready-made build is a **snapshot to try things out**. It will **not get regular updates** - for
+> current security patches, build it yourself with this branch (switching from the ready-made build
+> to your own build with test keys works without erasing your data).
 
 ## Credits
 
@@ -44,22 +54,18 @@ This project stands on the shoulders of others - without their work it would not
 
 - **[dm700-devs](https://github.com/dm700-devs/device_xiaomi_camellia)** - the original camellia
   device tree everything is based on (power HAL, SELinux policy, init files, overlays, build scaffolding)
-- **[cristidclxvi](https://github.com/cristidclxvi)** - the Android 16 port: the patches that let
-  Android 16 run on the 4.14 kernel, one build for all models, hardware fixes, kernel and kernel modules
+- **[cristidclxvi](https://github.com/cristidclxvi)** - the port to current Android: the patches that let
+  it run on the 4.14 kernel, one build for all models, hardware fixes, kernel and kernel modules
 - **Sushrut1101** (dm700-devs) - chose the "gold" connectivity firmware back in 2023
 - **[fieldmar](https://github.com/fieldmar/android_device_xiaomi_camellia)** - the VoLTE fix,
   restoring the gold firmware (which also fixes the Bluetooth headset microphone), the hotspot repeater
-  mode and the video decoder fix - all part of cristidclxvi's device tree since December 2026
+  mode and the video decoder fix - all part of cristidclxvi's device tree
 - **MiCode** (Xiaomi) - the camellia kernel source drop
 - **[crDroid](https://github.com/crdroidandroid)** and **[LineageOS](https://github.com/LineageOS)** -
   the ROM itself
-- **[TogoFire](https://github.com/TogoFire/packages_apps_ViPER4AndroidFX)** - ViPER4AndroidFX
-  integration, **[MindTheGapps](https://github.com/MindTheGapps)** - the optional Google apps
+- **[MindTheGapps](https://github.com/MindTheGapps)** - the optional Google apps
 
 Details in [NOTICE](NOTICE).
-
-If you only want a ready LineageOS build with these fixes rather than building crDroid yourself,
-look at fieldmar's releases: <https://github.com/fieldmar/android_device_xiaomi_camellia/releases>.
 
 > [!NOTE]
 > I created this project together with **Claude**, an AI assistant by Anthropic - from finding the
@@ -69,14 +75,14 @@ look at fieldmar's releases: <https://github.com/fieldmar/android_device_xiaomi_
 
 - crDroid 12.x (Android 16, based on LineageOS 23.2), built from source on your own computer
 - signed with the public test keys (default, nothing to manage) or with **your own release keys** (one setting, recommended for daily use)
-- optional: **ViPER4AndroidFX** audio effects (on by default)
-- **hotspot as a repeater** - Wi-Fi stays connected and is shared (`HOTSPOT_REPEATER`, on by default, can be switched off)
+- the fixes of the device tree: VoLTE, gold connectivity firmware, hotspot as a repeater (Wi-Fi stays
+  connected and is shared), video decoder fix, Bluetooth fixes
 - optional: OTA updates from **your own web server** through the built-in crDroid updater
-- one command (or one double-click on Windows) to check for upstream changes and rebuild
+- one double-click on a fresh Windows PC for everything, one double-click later to check for updates and rebuild
 
 This repository itself only contains scripts, a manifest and patches. All source code, the
 proprietary vendor files and the optional Google apps are downloaded from their original sources
-while you build. The only ready-made ROM is the example build mentioned above.
+while you build. The only ready-made ROM is the build on the Releases page.
 
 ## What has been tested
 
@@ -84,11 +90,11 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
 
 | Works | Not tested |
 |---|---|
-| WLAN, Bluetooth audio (pairing, music, pause/resume) | phone calls, SMS, mobile data, VoLTE, dual SIM |
-| speaker, volume keys, local video, YouTube, Spotify, Disney+ (in SD, see below) | wired headphones, NFC (my model has none) |
-| camera (rear photo and video with sound, front photo), GPS | other models / variants (see [requirements](docs/requirements.md)) |
-| display (brightness, auto brightness, rotation, refresh rate), fingerprint sensor, charging | long-term battery life, hotspot |
-| Google account and Play Store (MindTheGapps), ViPER4AndroidFX, OTA updates from an own server | |
+| WLAN, Bluetooth audio (pairing, music, pause/resume, reconnect) | phone calls, SMS, mobile data, VoLTE, dual SIM |
+| speaker, microphone, volume keys, local video, YouTube, Spotify, Disney+ (in SD, see below) | wired headphones, FM radio, NFC (my model has none) |
+| camera (rear photo and video with sound, front photo), GPS, compass | other models / variants (see [requirements](docs/requirements.md)) |
+| display (brightness, auto brightness, rotation, refresh rate), fingerprint sensor, charging | long-term battery life |
+| Google account and Play Store (MindTheGapps), hotspot (phone on 2.4 GHz Wi-Fi), OTA updates from an own server | |
 
 **Known problems:**
 - **Widevine L1 / HD streaming**: with Widevine L1, Disney+ refuses playback ("something went wrong"): the licence is obtained (Widevine L1 works,
@@ -96,81 +102,82 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
   (GenieZone/MTEE) cannot be set up, so the secure video decoder stops. Stock MIUI with the same
   firmware (and an unlocked bootloader) plays fine, so the cause is on the kernel side, not the
   firmware. Reported upstream / under investigation. **Therefore the build uses Widevine L3 by
-  default** (`WIDEVINE_L3=true` in `config.env`): Disney+ and similar apps play, but only in SD
-  (tested with crDroid 12.14: DRM Info shows L3, HDCP "None", Disney+ plays). Set it to `false`
-  once the kernel is fixed.
-- **Netflix** refuses the login. The app queries Google's Play Integrity, and a phone with an
-  unlocked bootloader only passes *basic integrity*, not *device integrity* - this part affects
+  default** (`WIDEVINE_L3=true` in `config.env`): Disney+ and similar apps play, but only in SD.
+  Set it to `false` once the kernel is fixed.
+- **Netflix** may refuse the login on some setups. The app queries Google's Play Integrity, and a phone
+  with an unlocked bootloader only passes *basic integrity*, not *device integrity* - this part affects
   practically every custom ROM.
-- Apps without these requirements work (tested: Spotify).
 
 ## Requirements in short
 
 - a PC with **8+ CPU threads (16 recommended), 32+ GB RAM (64 recommended), ~400 GB free SSD space**
-- **Ubuntu 24.04** (native) or **Windows 10/11 with WSL2**
+- **Windows 10/11** (WSL2 is installed automatically) or **Ubuntu 24.04**
 - a phone with an **unlocked bootloader** and **MIUI 14 firmware**
-- patience: the first download takes 1-3 hours, the first build 2-4 hours
+- patience: the first run takes about 4-7 hours
 
-**For reference, my numbers** (my PC: 16 threads, 62 GB RAM of which 50 GB for WSL2,
-SATA SSD, internet via a 100 Mbit/s DSL line):
+**For reference, my numbers** (16 threads, 62 GB RAM of which 46 GB for WSL2, SATA SSD,
+100 Mbit/s DSL line):
 
 | | time | disk space |
 |---|---|---|
 | first download of the sources | 42 min | 125-150 GB |
 | first build, empty compiler cache | **4 h 25 min** | |
 | everything after the first build (sources, build output, cache) | | **about 270 GB** |
-| later builds (cache warm, few changes) | 7-15 min | +1.3 GB per finished build |
-
-So: plan for **350-400 GB of free disk space, a fast internet connection and a fast computer**.
-With less RAM, fewer threads or a hard disk, everything takes considerably longer.
+| later builds (cache warm, few changes) | 7-60 min | +1.3 GB per finished build |
 
 Details: [docs/requirements.md](docs/requirements.md)
 
 ## Quick start
 
-After the one-time setup ([docs/setup.md](docs/setup.md): WSL or Ubuntu, `scripts/01-setup-host.sh`,
-optionally `config.env`) **one command does everything**:
+**Windows 10/11 (nothing needs to be installed before):**
+
+1. Download this branch: **Code -> Download ZIP** on the `android-16` branch page (or
+   `git clone -b android-16 https://github.com/FerFemNemBem/crdroid-camellia-builder.git`) and unpack it,
+   for example to `D:\crdroid-camellia-builder-android-16`.
+2. Double-click **`build-all.bat`** in that folder.
+
+It installs WSL if needed (one administrator prompt, then restart Windows and double-click
+`build-all.bat` again), suggests memory settings for WSL, creates its own Ubuntu 24.04 distribution
+(`crdroid16`, you choose the folder - about 350 GB), sets it up and builds. **Then wait about
+4-7 hours** - no need to watch it. With the default test keys it asks nothing more; the build runs
+inside tmux with a status bar (current step, elapsed time, disk usage). Close the window any time -
+it keeps running; double-click `build-all.bat` again to see it or to resume after an interruption.
+
+The finished ROM ends up in the folder `crdroid16-out\builds\<date-time>` next to the repository folder.
+Install it: [docs/flash.md](docs/flash.md). Later updates: double-click `scripts\windows\update.bat`
+([docs/updates.md](docs/updates.md)).
+
+**Ubuntu 24.04 (native):**
 
 ```bash
-bash scripts/build-all.sh        # Windows: double-click scripts\windows\build-all.bat
-```
-
-**Then wait about 4-7 hours** (first time; my PC: 5 h 17 min) - no need to watch it.
-With the default test keys it asks nothing (with own keys: a backup passphrase at the start), then runs checks, downloads, sync, keys,
-preparation and build unattended for several hours inside tmux, with a status bar showing the
-current step, elapsed time and disk usage. Close the window any time - it keeps running; start it
-again to see it or to resume after an interruption.
-
-**Alternatively, step by step** - if you prefer to run each step yourself instead of `build-all.sh`
-(details in [docs/build.md](docs/build.md)):
-
-```bash
-git clone https://github.com/FerFemNemBem/crdroid-camellia-builder.git
+git clone -b android-16 https://github.com/FerFemNemBem/crdroid-camellia-builder.git
 cd crdroid-camellia-builder
 cp config.env.example config.env     # optional: adjust paths and options
 bash scripts/01-setup-host.sh        # packages, repo tool, ccache   (once)
+bash scripts/build-all.sh            # everything else, inside tmux (several hours)
+```
+
+**Step by step instead of `build-all.sh`** (details in [docs/build.md](docs/build.md)):
+
+```bash
 bash scripts/02-check-host.sh        # is this computer ready?
 bash scripts/03-download.sh          # stock ROM for the vendor files (+ GApps if enabled)
 tmux new -s build                    # recommended for the long steps
 bash scripts/04-sync.sh              # source code, ~150 GB         (1-3 h)
 bash scripts/05-keys.sh              # own signing keys - only with SIGNING=own
 bash scripts/06-prepare.sh           # patches, firmware, vendor files
-bash scripts/07-build.sh             # build                        (2-4 h the first time)
+bash scripts/07-build.sh             # build                        (3-5 h the first time)
+bash scripts/08-publish.sh           # optional: upload to your own OTA server
 ```
-
-Then flash it: [docs/flash.md](docs/flash.md). Later updates: `bash scripts/update.sh` -
-see [docs/updates.md](docs/updates.md).
-
-On Windows, start with [docs/setup.md](docs/setup.md) (creating the WSL distribution).
 
 ## Documentation
 
 | | |
 |---|---|
 | [requirements.md](docs/requirements.md) | hardware, phone models, firmware, bootloader |
-| [setup.md](docs/setup.md) | preparing Ubuntu or WSL2 |
+| [setup.md](docs/setup.md) | what build-all.bat does on Windows, manual setup of Ubuntu or WSL2 |
 | [build.md](docs/build.md) | the build, step by step |
-| [install-example.md](docs/install-example.md) | installing the ready-made example build - complete, for beginners |
+| [install-example.md](docs/install-example.md) | installing the ready-made build - complete, for beginners |
 | [flash.md](docs/flash.md) | installing your own build, GApps, updates, rescue |
 | [updates.md](docs/updates.md) | staying up to date, known-good states |
 | [signing.md](docs/signing.md) | own keys vs. test keys, backups |
@@ -194,8 +201,9 @@ Without Claude these files are still a readable summary of everything learned wh
 ## Configuration
 
 Everything that differs between computers lives in `config.env` (copy of
-[config.env.example](config.env.example), ignored by git): directories, number of jobs, ViPER and
-GApps switches, signing mode, OTA server. Without a `config.env` sensible defaults are used.
+[config.env.example](config.env.example), ignored by git; `build-all.bat` creates it on Windows):
+directories, number of jobs, GApps download, Widevine L3, signing mode, OTA server. Without a
+`config.env` sensible defaults are used.
 
 ## License
 

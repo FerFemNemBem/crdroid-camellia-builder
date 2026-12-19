@@ -1,8 +1,9 @@
 # crdroid-camellia-builder - notes for Claude
 
-Scripts, a local manifest and patches to build **crDroid 12 (branch 16.0, Android 16, based on
+Branch **`android-16`**: scripts, a local manifest and patches to build **crDroid 12 (branch 16.0, Android 16, based on
 LineageOS 23.2)** for the Xiaomi Redmi Note 10 5G / POCO M3 Pro 5G (`camellia`/`camellian`, MT6833,
-kernel 4.14) on Ubuntu 24.04 or WSL2. User documentation is in `README.md` and `docs/` - read the
+kernel 4.14) on Ubuntu 24.04 or WSL2. Each Android version has its own self-contained branch
+(`android-16`, `android-17`); changes that apply to both must be made in both branches. User documentation is in `README.md` and `docs/` - read the
 relevant page before answering, and point users to it instead of repeating it.
 
 For debugging, maintenance and release work use the skill in
@@ -28,18 +29,18 @@ For debugging, maintenance and release work use the skill in
 | `scripts/lib.sh` | defaults, `config.env` loading, derived paths (`SRC`, `BUILDS_DIR`, `LOG_DIR` ...), helpers |
 | `scripts/01..08-*.sh` | setup, check, download, sync, keys, prepare, build, publish |
 | `scripts/build-all.sh` / `update.sh` | complete first build / update check and rebuild |
-| `scripts/windows/` | PowerShell/batch wrappers for WSL |
+| `build-all.bat`, `scripts/windows/` | one double-click on a fresh Windows PC (WSL install, `.wslconfig`, distribution `crdroid16`, setup, build); update wrapper |
 | `manifests/crdroid-16.0/camellia.xml` | local manifest; `manifests/known-good/<tag>.xml` pinned states |
-| `patches/device/` | `git am` patches for the device tree; `patches/crdroid-16.0/` replacements for device-tree patches |
+| `patches/device/` | `git am` patches for the device tree (Widevine L3) |
 | `docs/` | user documentation (English) |
 
 ## Defaults worth knowing
 
 `SIGNING=test` (public AOSP test keys; `own` recommended for daily use/OTA, switching needs Format data),
-`WITH_GAPPS=true` (MindTheGapps downloaded, never built in), `WITH_VIPER=true`, `WIDEVINE_L3=true`
-(patch 0004 drops liboemcrypto -> Widevine L3; default on because L1 cannot play with the current kernel; set false once the kernel is fixed),
-`HOTSPOT_REPEATER=true` (in the device tree since 23.2-20261207; `false` reverts it with patch 0005),
-`OTA_URL` empty.
+`WITH_GAPPS=true` (MindTheGapps downloaded, never built in), `WIDEVINE_L3=true`
+(patch 0001 drops liboemcrypto -> Widevine L3; default on because L1 cannot play with the current kernel; set false once the kernel is fixed),
+`OTA_URL` empty, `WSL_DISTRO=crdroid16`. Branch constants (`ANDROID_VERSION`, `CRDROID_BRANCH`, `MANIFEST`,
+`LUNCH_TARGET`, `GAPPS_REPO`, `MIN_SWAP_GB`) are in `lib.sh`.
 `config.env` may have Windows line endings / BOM - `lib.sh` strips them. Users on WSL start in
 `/mnt/c/Users/<name>`; the alias `ccb` (written by `01-setup-host.sh`) jumps into the repository.
 
@@ -50,3 +51,5 @@ For debugging, maintenance and release work use the skill in
 - No fixed paths or values - add a variable with a default to `lib.sh` and `config.env.example`.
 - Check scripts with `bash -n` and `shellcheck -S warning -e SC1091,SC2034`.
 - Logs: `$OUTPUT_DIR/logs/<script>.log` (default `~/crdroid-out/logs`).
+- Scripts are numbered without gaps in the order they run; when one is added or removed, renumber all
+  and update every reference (scripts, logs, docs).

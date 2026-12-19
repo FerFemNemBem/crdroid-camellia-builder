@@ -22,9 +22,9 @@ frameworks/base|crdroidandroid/android_frameworks_base|$CRDROID_BRANCH
 packages/apps/Settings|crdroidandroid/android_packages_apps_Settings|$CRDROID_BRANCH
 packages/apps/Updater|crdroidandroid/android_packages_apps_Updater|$CRDROID_BRANCH
 "
-# 2) every GitHub project of our local manifest (device, kernel, LineageOS forks, ViPER ...).
-#    Without revision: lineage-23.2. Projects pinned to a commit never change and are skipped.
-WATCH+=$(python3 -I - "$CCB_ROOT/manifests/crdroid-16.0/camellia.xml" "$LINEAGE_BRANCH" <<'PY'
+# 2) every GitHub project of our local manifest (device tree, kernel, kernel modules, MediaTek, Xiaomi).
+#    Without revision: $LINEAGE_BRANCH. Projects pinned to a commit never change and are skipped.
+WATCH+=$(python3 -I - "$MANIFEST" "$LINEAGE_BRANCH" <<'PY'
 import re, sys, xml.etree.ElementTree as ET
 for p in ET.parse(sys.argv[1]).getroot().iter("project"):
     if p.get("remote") != "github": continue
@@ -58,49 +58,6 @@ check() {  # sets NEW = number of sources with new commits
   vl=$(sed -n 's/^CR_VERSION := //p' "$SRC/vendor/lineage/config/version.mk" 2>/dev/null)
   vo=$(curl -fsSL "https://raw.githubusercontent.com/crdroidandroid/android_vendor_crdroid/$CRDROID_BRANCH/config/version.mk" 2>/dev/null | sed -n 's/^CR_VERSION := //p')
   log "  crDroid version: local ${vl:-?}, GitHub ${vo:-?}$( [ -n "$vl" ] && [ -n "$vo" ] && [ "$vl" != "$vo" ] && echo '  <- NEW VERSION')"
-  lineage_ahead
-  android17_watch
-}
-
-# What does LineageOS 23.2 already have that crDroid has not merged yet? (usually the monthly
-# security forks) - information only, a build uses what crDroid ships plus our local forks.
-lineage_ahead() {
-  local c=$WORK_DIR/.lineage-manifest-cache list
-  if [ ! -d "$c" ]; then
-    git init -q --bare "$c" && git -C "$c" remote add los https://github.com/LineageOS/android \
-      && git -C "$c" remote add cr https://github.com/crdroidandroid/android
-  fi
-  if ! { git -C "$c" fetch -q --filter=blob:none los "$LINEAGE_BRANCH" && git -C "$c" fetch -q --filter=blob:none cr "$CRDROID_BRANCH"; } 2>/dev/null; then
-    log "  LineageOS comparison: GitHub not reachable"; return
-  fi
-  list=$(git -C "$c" log --format='%cd %s' --date=short "refs/remotes/cr/$CRDROID_BRANCH..refs/remotes/los/$LINEAGE_BRANCH")
-  if [ -z "$list" ]; then log "  LineageOS $LINEAGE_BRANCH: crDroid has merged everything"
-  else
-    log "  LineageOS $LINEAGE_BRANCH has $(echo "$list" | wc -l) commit(s) crDroid has not merged yet (info):"
-    echo "$list" | head -10 | while IFS= read -r z; do log "       $z"; done
-  fi
-}
-
-# Android 17 (LineageOS 24 / crDroid 13) for camellia? Information only.
-android17_watch() {
-  local found="" r b
-  for r in cristidclxvi/android_device_xiaomi_camellia cristidclxvi/android_kernel_xiaomi_camellia \
-           cristidclxvi/android_kernel_modules_xiaomi_camellia fieldmar/android_device_xiaomi_camellia \
-           crdroidandroid/android_device_xiaomi_camellia LineageOS/android_device_xiaomi_camellia; do
-    # matches e.g. lineage-24.0, camellian-24.0, 17.0 (not lineage-23.2, 13.0, 14.0)
-    b=$(GIT_TERMINAL_PROMPT=0 git ls-remote --heads "https://github.com/$r" 2>/dev/null | sed 's#.*refs/heads/##' \
-        | grep -E '(^|-)2[4-9](\.|$)|^1[7-9]\.' | tr '\n' ' ')
-    if [ -n "$b" ]; then found+="       $r: $b"$'\n'; fi
-  done
-  if [ "$(curl -s -o /dev/null -w '%{http_code}' https://raw.githubusercontent.com/crdroidandroid/android_vendor_crDroidOTA/17.0/camellia.json)" = 200 ]; then
-    found+="       official crDroid 13 for camellia: https://github.com/crdroidandroid/android_vendor_crDroidOTA/blob/17.0/camellia.json"$'\n'
-  fi
-  if [ -n "$found" ]; then
-    log "  *** ANDROID 17 for camellia: something is happening ***"
-    printf '%s' "$found" | while IFS= read -r z; do log "$z"; done
-  else
-    log "  Android 17 for camellia: nothing yet (no lineage-24.0 device tree/kernel, no official crDroid 13)"
-  fi
 }
 
 log "=== update ($MODE) ==="
@@ -119,14 +76,6 @@ bash "$CCB_SCRIPTS/04-sync.sh" || die "sync failed - see $LOG_DIR/04-sync.log"
 log "check after the sync:"
 check
 [ "$NEW" = 0 ] || warn "$NEW source(s) still differ after the sync - the build continues."
-# do we still need our LineageOS forks? (remove-project entries in the local manifest)
-for p in $(sed -n 's/.*<remove-project path="\([^"]*\)".*/\1/p' "$CCB_ROOT/manifests/crdroid-16.0/camellia.xml"); do
-  name=$(grep -rhoE "<project [^>]*path=\"$p\"[^>]*>" "$SRC/.repo/manifests" --include='*.xml' | grep -oE 'name="[^"]*"' | head -1)
-  case $name in
-    ''|'name="platform/'*) ;;   # crDroid still uses the AOSP version -> our LineageOS fork is still needed
-    *) log "NOTE: crDroid now has its own $p ($name) - the replacement in the local manifest may be obsolete" ;;
-  esac
-done
 
 # ---------- 2) prepare, 3) build ----------
 bash "$CCB_SCRIPTS/06-prepare.sh" || die "prepare failed (does a patch no longer apply?) - see $LOG_DIR/06-prepare.log.

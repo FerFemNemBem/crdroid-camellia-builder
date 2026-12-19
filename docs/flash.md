@@ -112,17 +112,17 @@ camellia has no anti-rollback protection, so switching between MIUI 14 versions 
 - battery charged to at least 50 %
 - open the terminal / PowerShell **in the build folder**, so the commands below work as they are.
   The folder is `<OUTPUT_DIR>/builds/<date>-<time>`, the Google apps are in `<OUTPUT_DIR>/downloads`.
-  Example with `OUTPUT_DIR="/mnt/d/crdroid"`:
+  Example with `OUTPUT_DIR="/mnt/d/crdroid16-out"`:
 
   ```powershell
-  cd D:\crdroid\builds\20261118-1919          # Windows (PowerShell)
+  cd D:\crdroid16-out\builds\20261118-1919          # Windows (PowerShell)
   ```
   ```bash
-  cd /mnt/d/crdroid/builds/20261118-1919         # Linux / WSL path of the same folder
+  cd /mnt/d/crdroid16-out/builds/20261118-1919         # Linux / WSL path of the same folder
   ```
 
 > [!TIP]
-> Only want the ready-made example build from the Releases page? Follow
+> Only want the ready-made build from the Releases page? Follow
 > [install-example.md](install-example.md) instead - it covers everything from unlocking the bootloader.
 
 ## First installation

@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # 06-prepare.sh - prepare the synced source tree for a camellia build:
-#   A) device tree patches (patches/device/: ViPER, Widevine L3, switch for the hotspot repeater)
-#   B) the required patches in device/xiaomi/camellia/patches/ (10 since 23.2-20261207)
-#      (a file with the same name in patches/crdroid-16.0/ replaces the device tree version)
+#   A) own device tree patches (patches/device/: Widevine L3, switch WIDEVINE_L3)
+#   B) the required patches in device/xiaomi/camellia/patches/ (10 at the moment)
 #   C) the 8 "gold" connectivity firmware files, checked against the SHA-1 in proprietary-files.txt
 #   D) proprietary vendor files extracted from the stock MIUI ROM
 #   E) updater: your own OTA server, only if OTA_URL is set
@@ -30,7 +29,7 @@ for p in "$CCB_ROOT"/patches/device/*.patch; do
   n=$(basename "$p"); s=$(patch_subject "$p")
   # optional patches: applied or removed according to their switch in config.env
   opt=""
-  case $n in *ViPER*) opt=WITH_VIPER ;; *Widevine-L3*) opt=WIDEVINE_L3 ;; *hotspot-share*) opt=HOTSPOT_REPEATER ;; esac
+  case $n in *Widevine-L3*) opt=WIDEVINE_L3 ;; esac
   if [ -n "$opt" ]; then
     if git -C "$DT" apply --reverse --check "$p" 2>/dev/null; then
       if is_true "${!opt}"; then log "already applied: $s"
@@ -68,7 +67,6 @@ for pf in "$DT"/patches/*.patch; do
 done
 for p in $(printf '%s\n' "${!TARGET[@]}" | sort); do
   pf=$DT/patches/$p.patch; repo=$SRC/${TARGET[$p]}
-  if [ -f "$CCB_ROOT/patches/crdroid-16.0/$p.patch" ]; then pf=$CCB_ROOT/patches/crdroid-16.0/$p.patch; log "(crDroid replacement for $p)"; fi
   [ -f "$pf" ] || { log "note: $p is no longer in the device tree - remove it from TARGET"; continue; }
   [ -d "$repo" ] || { fail "project ${TARGET[$p]} missing"; continue; }
   if git -C "$repo" apply --reverse --check "$pf" 2>/dev/null; then log "already applied: $p"; continue; fi
@@ -98,9 +96,8 @@ if [ ! -f "$ZIP.ok" ]; then
   fail "stock ROM missing or not verified - run scripts/03-download.sh"
 else
   cd "$DT" || exit 1
-  # wifi.cfg is pinned AND modified by a fixup. extract-utils restores the already modified copy on
-  # every run and appends the line again -> remove it first so it is fixed exactly once.
-  rm -f "$VND/proprietary/vendor/firmware/wifi.cfg"
+  # wifi.cfg comes fresh from the stock ROM (not pinned) and gets "SapCheckPmkidInDriver 0" from a fixup
+  # (WPA3 hotspot clients); the line must be there exactly once.
   ./extract-files.py "$ZIP" 2>&1 | tee /tmp/ccb-extract.log >> "$LOG"
   n=$(grep -c '^SapCheckPmkidInDriver' "$VND/proprietary/vendor/firmware/wifi.cfg" 2>/dev/null || echo 0)
   [ "$n" = 1 ] && log "wifi.cfg fixup applied exactly once" || fail "wifi.cfg: SapCheckPmkidInDriver ${n}x instead of 1x"

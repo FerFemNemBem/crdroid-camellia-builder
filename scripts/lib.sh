@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # shellcheck disable=SC2034  # variables are used by the scripts that source this file
-# lib.sh - shared settings and helpers, sourced by all scripts.
+# lib.sh - shared settings and helpers, sourced by all scripts (branch android-16: crDroid 12 / Android 16).
 # Reads config.env from the repository root (or the file given in $CCB_CONFIG).
 
 CCB_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -13,17 +13,15 @@ JOBS=""
 SYNC_JOBS=6
 CCACHE_SIZE="50G"
 MIN_RAM_GB=30
-WITH_VIPER=true
 WITH_GAPPS=true
 WIDEVINE_L3=true
-HOTSPOT_REPEATER=true
 SIGNING="test"
 KEY_SUBJECT=""
 OTA_URL=""
 OTA_UPLOAD=""
 OTA_KEEP=3
 MAINTAINER=""
-WSL_DISTRO="crdroid"
+WSL_DISTRO="crdroid16"
 
 CCB_CONFIG=${CCB_CONFIG:-$CCB_ROOT/config.env}
 if [ -f "$CCB_CONFIG" ]; then
@@ -34,10 +32,14 @@ fi
 
 # ---------- fixed values for this device / ROM ----------
 DEVICE=camellia
+ANDROID_VERSION=16                      # crDroid 12
 CRDROID_BRANCH=16.0
 LINEAGE_BRANCH=lineage-23.2
+MANIFEST=$CCB_ROOT/manifests/crdroid-16.0/camellia.xml
 LUNCH_TARGET=lineage_camellia-bp4a-userdebug
 ZIP_PATTERN="crDroidAndroid-16.0-*-$DEVICE-*.zip"
+GAPPS_REPO=MindTheGapps/16.0.0-arm64    # GitHub releases of the matching MindTheGapps
+MIN_SWAP_GB=16                          # recommended swap (.wslconfig)
 # Stock MIUI 14 Global recovery ROM - source of the proprietary vendor files
 STOCK_VERSION=V14.0.6.0.TKSMIXM
 STOCK_ZIP=miui_CAMELLIANGlobal_V14.0.6.0.TKSMIXM_8be0f8ee2d_13.0.zip

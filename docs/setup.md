@@ -1,66 +1,46 @@
 # Setting up the build computer
 
-You need a Linux environment: either **Ubuntu 24.04 directly** or **Ubuntu 24.04 in WSL2** on Windows.
-Afterwards both ways are identical.
+You need a Linux environment: either **Windows 10/11 with WSL2** (set up automatically by
+`build-all.bat`) or **Ubuntu 24.04 directly**. Afterwards both ways are identical.
 
-## A) Ubuntu 24.04 (native)
+## A) Windows 10/11: `build-all.bat` (recommended)
 
-```bash
-sudo apt-get install -y git
-git clone https://github.com/FerFemNemBem/crdroid-camellia-builder.git
-cd crdroid-camellia-builder
-bash scripts/01-setup-host.sh
-```
+Nothing needs to be installed before.
 
-Open a new terminal afterwards. The setup installs the shortcut `ccb`, which jumps into the
-repository folder - all commands of this guide are run from there. Continue with
-[Configuration](#configuration).
+1. Download this branch: on GitHub switch to the branch **`android-16`**, then **Code -> Download ZIP**,
+   and unpack it, e.g. to `D:\crdroid-camellia-builder-android-16`. (With Git for Windows:
+   `git clone -b android-16 https://github.com/FerFemNemBem/crdroid-camellia-builder.git`.)
+   Keeping the repository on a Windows drive lets you edit `config.env` with any editor and use the
+   double-click update later.
+2. Double-click **`build-all.bat`** in that folder.
 
-## B) Windows with WSL2
+What it does, step by step (each step is skipped when it is already done, so you can start it again
+at any time):
 
-### 1. Install WSL (once)
+| step | what happens | your part |
+|---|---|---|
+| WSL | installs WSL if it is missing | confirm the administrator prompt, **restart Windows**, double-click `build-all.bat` again |
+| memory | suggests values for `C:\Users\<you>\.wslconfig` (see below) and writes them if you agree (old file kept as `.wslconfig.backup`) | answer two questions |
+| distribution | downloads Ubuntu 24.04 and creates the WSL distribution `crdroid16` - your other distributions are not touched | choose the folder for its virtual disk (~350 GB, ideally SSD) |
+| config.env | creates `config.env` from `config.env.example`; finished builds go to `crdroid16-out` next to the repository folder | - |
+| Ubuntu | `scripts/01-setup-host.sh`: build packages, `repo` tool, ccache; creates your Linux user (named after your Windows user, sudo without password) | - |
+| build | `scripts/build-all.sh` inside tmux: check, downloads, sources, keys, prepare, build | wait several hours |
 
-If WSL is not installed yet, open **PowerShell as administrator** and run
-
-```powershell
-wsl --install --no-distribution
-```
-
-then restart Windows.
-
-### 2. Get this repository on Windows
-
-Download it as ZIP from GitHub and unpack it, or clone it with Git for Windows, e.g. to
-`D:\crdroid-camellia-builder`. Keeping the repository on a Windows drive lets you edit
-`config.env` with any editor and use the double-click update later.
-
-### 3. Create a dedicated WSL distribution
-
-In a normal PowerShell window (adapt the folder; it needs ~350 GB, ideally on an SSD):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File D:\crdroid-camellia-builder\scripts\windows\create-wsl.ps1 -Location D:\WSL\crdroid
-```
-
-This creates the distribution `crdroid` (change with `-Name`) and does not touch your other WSL
-distributions. When Ubuntu opens, choose a user name and password, then type `exit`.
-
-### 4. Give WSL enough memory
+### WSL memory
 
 WSL only uses half of your RAM by default, which is too little for the build - but **Windows needs
-at least 16 GB for itself**. The script prints a recommendation (RAM minus 16 GB, at most 80 %);
-put it into `C:\Users\<you>\.wslconfig`, for example on a 64 GB PC:
+at least 16 GB for itself**. `build-all.bat` suggests RAM minus 16 GB (at most 80 %) and 16 GB swap,
+for example on a 64 GB PC:
 
 ```ini
 [wsl2]
 memory=46GB
 processors=16
 swap=16GB
-swapFile=D:\\WSL\\crdroid\\swap.vhdx
 ```
 
-Then run `wsl --shutdown` once. **This stops all running WSL distributions**, so save your work in
-them first. The settings apply to every distribution.
+The settings apply to every WSL distribution and take effect after `wsl --shutdown`. **This stops all
+running WSL distributions**, so `build-all.bat` asks before.
 
 > [!WARNING]
 > Do not give WSL more. During the build WSL uses everything it is allowed to. With 50 of 62 GB, my
@@ -70,53 +50,46 @@ them first. The settings apply to every distribution.
 > automatically** (*System -> About -> Advanced system settings -> Performance -> Settings ->
 > Advanced -> Virtual memory*) and keep **20+ GB free on drive C:** so it can grow when needed.
 
-### 5. Install the build tools
+### Working inside the distribution
 
-Open the distribution from PowerShell:
-
-```powershell
-wsl -d crdroid
-```
-
-You are now in Ubuntu, but still in your **Windows user folder** (`/mnt/c/Users/<you>`) - that is where
-WSL starts. Change into the repository folder. Windows drives appear under `/mnt/` with a
-**lower-case letter**: `D:\crdroid-camellia-builder` is `/mnt/d/crdroid-camellia-builder`
-(`/mnt/D/...` does not exist).
-
-```bash
-cd /mnt/d/crdroid-camellia-builder
-bash scripts/01-setup-host.sh
-```
-
-If the distribution was imported (older WSL), the script first asks you to create a user and to
-restart the distribution - just follow the instructions and run it again.
-
-At the end the script prints the next steps. Restart the distribution once:
-
-1. `exit` - leaves Ubuntu, you are back in PowerShell
-2. `wsl --terminate crdroid`
-3. `wsl -d crdroid` - opens it again (again in your Windows user folder)
-4. `ccb` - **new shortcut** installed by the setup script: jumps into the repository folder
+You only need this for manual steps (step-by-step build, troubleshooting). Open the distribution
+from PowerShell with `wsl -d crdroid16`. You start in your Linux home folder; type **`ccb`** (a
+shortcut installed by the setup) to jump into the repository folder. Windows drives appear under
+`/mnt/` with a **lower-case letter**: `D:\crdroid-camellia-builder-android-16` is
+`/mnt/d/crdroid-camellia-builder-android-16`.
 
 > [!IMPORTANT]
-> **Every command of this guide is run inside the repository folder.** Each time you open the
-> distribution, type `ccb` first. A message like `scripts/02-check-host.sh: No such file or directory`
-> means you are in the wrong folder.
+> **Every command of this guide is run inside the repository folder** (`ccb`). A message like
+> `scripts/02-check-host.sh: No such file or directory` means you are in the wrong folder.
 
 > [!IMPORTANT]
 > The **source tree must live inside the Linux file system** (the default `WORK_DIR=$HOME/android`).
 > On a Windows drive (`/mnt/c`, `/mnt/d`, ...) the build is extremely slow and fails.
 > Finished builds (`OUTPUT_DIR`) may be on a Windows drive, which is convenient.
 
+## B) Ubuntu 24.04 (native)
+
+```bash
+sudo apt-get install -y git
+git clone -b android-16 https://github.com/FerFemNemBem/crdroid-camellia-builder.git
+cd crdroid-camellia-builder
+bash scripts/01-setup-host.sh
+```
+
+Open a new terminal afterwards. The setup installs the shortcut `ccb`, which jumps into the
+repository folder - all commands of this guide are run from there. Then `bash scripts/build-all.sh`
+or the single steps in [build.md](build.md).
+
 ## Configuration
 
-Optional - without a `config.env` the defaults are used (test keys, GApps download, ViPER, results in
-`~/crdroid-out`). To change something:
+Optional - without a `config.env` the defaults are used (test keys, GApps download, Widevine L3,
+results in `~/crdroid-out`; on Windows `build-all.bat` creates a `config.env` with the results in
+`crdroid16-out` next to the repository folder). To change something:
 
-**Windows (repository on a Windows drive):** in Explorer open the repository folder, copy
-`config.env.example` and rename the copy to **`config.env`**. Turn on *View -> Show -> File name
-extensions* first, otherwise Windows may silently name it `config.env.txt`. Open it with Notepad
-(right-click -> *Open with*) and edit it. Windows line endings are fine.
+**Windows (repository on a Windows drive):** open `config.env` in the repository folder with Notepad
+(right-click -> *Open with*). If you create it yourself: copy `config.env.example` and rename the copy
+to **`config.env`** - turn on *View -> Show -> File name extensions* first, otherwise Windows may
+silently name it `config.env.txt`. Windows line endings are fine.
 
 **Linux / inside Ubuntu:**
 
@@ -131,12 +104,12 @@ All settings are explained in the file. The most important ones:
 | setting | meaning |
 |---|---|
 | `WORK_DIR` | source tree, cache and keys (~300 GB, Linux file system) |
-| `OUTPUT_DIR` | finished builds, downloads, logs; on WSL a Windows drive is handy, e.g. `/mnt/d/crdroid` (= `D:\crdroid`, lower-case letter!) |
-| `WITH_VIPER` / `WITH_GAPPS` | ViPER4AndroidFX on/off (default on), download MindTheGapps on/off (default on) |
-| `HOTSPOT_REPEATER` | hotspot shares the Wi-Fi connection instead of switching Wi-Fi off (repeater; default on, as in the device tree) |
+| `OUTPUT_DIR` | finished builds, downloads, logs; on WSL a Windows drive is handy, e.g. `/mnt/d/crdroid16-out` (= `D:\crdroid16-out`, lower-case letter!) |
+| `WITH_GAPPS` | download MindTheGapps (default on; they are never built in) |
 | `WIDEVINE_L3` | Widevine L3 instead of L1 (default on: L1 cannot play DRM video with the current kernel; L3 plays in SD) |
 | `SIGNING` | `test` (default, nothing to manage) or `own` (recommended for daily use and OTA), see [signing.md](signing.md) - decide before the first installation |
 | `OTA_URL` / `OTA_UPLOAD` | only for your own update server, see [ota-server.md](ota-server.md) |
+| `WSL_DISTRO` | name of the WSL distribution (default `crdroid16`) |
 
 Then check everything (inside the repository folder - `ccb`):
 
