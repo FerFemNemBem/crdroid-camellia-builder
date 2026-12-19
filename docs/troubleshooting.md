@@ -15,9 +15,6 @@ Interrupting is safe: running the script again resumes the download.
 `04-sync.sh` waits and retries five times. Lower `SYNC_JOBS` (e.g. 4) if it keeps happening, or try
 later.
 
-**`remove-project ... not found`** - your `repo` tool is too old for `optional="true"`. `repo` updates
-itself on the next sync; or reinstall it with `scripts/01-setup-host.sh`.
-
 **The progress shows "51h left" (or similar)** - normal in the first minutes; the estimate settles
 once more data has been processed.
 

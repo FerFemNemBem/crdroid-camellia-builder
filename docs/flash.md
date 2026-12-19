@@ -144,7 +144,7 @@ are installed with `adb sideload`** from the recovery (steps 3 and 4). Do not si
 3. **Apply update -> Apply from ADB**, then on the PC:
 
    ```
-   adb sideload crDroidAndroid-16.0-20261118-camellia-v12.14.zip
+   adb sideload crDroidAndroid-16.0-<date>-camellia-v12.<x>.zip
    ```
    (use the exact file name from your build folder - the `Tab` key completes it)
 
@@ -155,7 +155,7 @@ are installed with `adb sideload`** from the recovery (steps 3 and 4). Do not si
    to the other slot), then **Apply update -> Apply from ADB** and
 
    ```
-   adb sideload ../../downloads/MindTheGapps-16.0.0-arm64-20261023_034858.zip
+   adb sideload ../../downloads/MindTheGapps-16.0.0-arm64-<date>.zip
    ```
 
    `03-download.sh` already downloaded it to `<OUTPUT_DIR>/downloads/` (default `WITH_GAPPS=true`);
