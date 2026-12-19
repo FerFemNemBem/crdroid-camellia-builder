@@ -15,9 +15,6 @@ Interrupting is safe: running the script again resumes the download.
 `04-sync.sh` waits and retries five times. Lower `SYNC_JOBS` (e.g. 4) if it keeps happening, or try
 later.
 
-**`remove-project ... not found`** - your `repo` tool is too old for `optional="true"`. `repo` updates
-itself on the next sync; or reinstall it with `scripts/01-setup-host.sh`.
-
 **The progress shows "51h left" (or similar)** - normal in the first minutes; the estimate settles
 once more data has been processed.
 
@@ -37,9 +34,9 @@ removed before extraction); run `06-prepare.sh` again.
 **Killed / out of memory / the PC freezes** - not enough RAM. On WSL raise `memory=` and `swap=`
 in `.wslconfig` (then `wsl --shutdown`), or lower `JOBS` in `config.env`.
 
-**Build fails in `CellBroadcastReceiver` (CellBroadcastMetrics constants missing)** - the AOSP
-CellBroadcastService is used instead of the LineageOS fork. crDroid uses the fork since 12.14; with an
-older crDroid state (e.g. an old known-good tag) sync again with the current manifest of this repository.
+**`soong_build` killed / "out of memory" right at the start of the build** - Android 17's build
+analysis needs ~46 GB in a single process. RAM plus swap must be at least ~80 GB: set `swap=64GB` in
+`.wslconfig` (then `wsl --shutdown`; `build-all.bat` suggests it). Lowering `JOBS` does not help here.
 
 **Disk full** - the tree needs ~300 GB.
 
@@ -124,7 +121,7 @@ system ID, Max HDCP Level "None". Set it back to `false` when the kernel is fixe
 
 **Updater still shows the installed build as "download complete" and offers to install it again** -
 the updater keeps downloaded files until they are deleted. Harmless; delete the entry in the updater
-to free the space (about 1.3 GB). Installing it again would just rewrite the same version.
+to free the space (about 1.2 GB). Installing it again would just rewrite the same version.
 
 **GitHub answers `429 Too Many Requests`** - many syncs and API checks in a short time. Wait an hour
 and run the step again. The build itself does not depend on it: all patches are in this repository.
@@ -138,15 +135,18 @@ cannot handle Android's UI and video on Vulkan (found by fieldmar). Set it back 
 
 **Updater says "The update check failed. Try again later"** - normal without an own OTA server
 (`OTA_URL` empty, also in the ready-made build): there are no official crDroid builds for camellia.
-Update by sideloading, see [flash.md](flash.md#updating-later).
+Update by sideloading, see [flash.md](flash.md#updating-later). **With** an own OTA server on
+Android 17: the updater needs the permission `ACCESS_LOCAL_NETWORK` for a server in the home network,
+otherwise the check just times out - `06-prepare.sh` adds it; builds made before this fix need it once
+by sideload. Also check that the phone is not in a guest Wi-Fi (no access to the home network).
 
 **`08-publish.sh` cannot reach the OTA server by name, although `ping` to its IP works** - a VPN on
 the build PC often blocks DNS requests to the home router (WSL uses Windows' DNS settings). Check with
 `nslookup <server name> <router IP>`; disconnect the VPN for the upload and run `scripts/08-publish.sh`
 again - no rebuild needed. The phone is not affected, it asks the router itself.
 
-**OTA download on the phone is slow** - the updater of crDroid 12.14 and later downloads over several
-connections at once (setting in the updater); older updaters use one connection.
+**OTA download on the phone is slow** - the updater can download over several connections at once
+(setting in the updater).
 
 **Hotspot: devices cannot connect, or it is very slow** - the chip has a single radio, so the hotspot
 runs on the channel of the phone's own Wi-Fi connection. If your router uses a 5 GHz DFS channel

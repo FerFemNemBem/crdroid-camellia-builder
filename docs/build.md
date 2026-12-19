@@ -59,7 +59,7 @@ time of day and region), so the script first measures each mirror with a 10 MB s
 result and downloads from the fastest one; if it fails, the next one is used.
 The build extracts the proprietary vendor files (drivers, firmware) from it - they are not allowed
 to be redistributed, so everybody extracts them on their own computer. With `WITH_GAPPS=true` the latest
-MindTheGapps for Android 16 is downloaded as well (for flashing, not for building).
+MindTheGapps for Android 17 is downloaded as well (for flashing, not for building).
 
 ## 2. Download the source code
 
@@ -67,7 +67,7 @@ MindTheGapps for Android 16 is downloaded as well (for flashing, not for buildin
 bash scripts/04-sync.sh
 ```
 
-Initializes crDroid 16.0 and adds the camellia parts from `manifests/crdroid-16.0/camellia.xml`
+Initializes crDroid 17.0 and adds the camellia parts from `manifests/crdroid-17.0/camellia.xml`
 (device tree, kernel, MediaTek/Xiaomi parts). About 150 GB, 1-3 hours. If it stops with
 `429` / `RESOURCE_EXHAUSTED` errors, the servers are rate limiting: the script waits and retries by
 itself; you can also lower `SYNC_JOBS`. Interrupting with Ctrl+C and starting again is safe.
@@ -107,7 +107,7 @@ The first build takes 2-4 hours. The result lands in `$OUTPUT_DIR/builds/<date-t
 
 | file | |
 |---|---|
-| `crDroidAndroid-16.0-<date>-camellia-v12.xx.zip` | the ROM |
+| `crDroidAndroid-17.0-<date>-camellia-v13.xx.zip` | the ROM |
 | `boot.img` | kernel + recovery, needed for the first installation |
 | `sha256sums.txt` | checksums |
 | `source-state.xml`, `device-tree.txt`, `build-info.txt` | exact source state, to rebuild it later |

@@ -13,10 +13,10 @@ Changes nothing. It compares your source tree with GitHub and prints, for every 
 `=` (unchanged) or `NEW` with a link that shows exactly the new commits. Watched are the most
 important crDroid repositories (manifest, version, build system, framework, settings, updater) and
 every GitHub project of the local manifest (device tree, kernel, modules, MediaTek and Xiaomi parts).
-Additionally it shows the crDroid version on GitHub vs. yours (e.g. `12.13` -> `12.14`).
+Additionally it shows the crDroid version on GitHub vs. yours (e.g. `13.1` -> `13.2`).
 
 A new crDroid version can also be spotted by hand: a commit "Bump to version" in
-[crdroidandroid/android_vendor_crdroid](https://github.com/crdroidandroid/android_vendor_crdroid/commits/16.0).
+[crdroidandroid/android_vendor_crdroid](https://github.com/crdroidandroid/android_vendor_crdroid/commits/17.0).
 
 ## Build
 
@@ -36,7 +36,7 @@ and runs the build inside tmux. Keep the window open (minimizing is fine); if yo
 accident, start it again - it re-attaches to the running build. Options for PowerShell:
 `update.ps1 -Build`, `-Force`, `-Distro <name>`.
 
-The distribution name is taken from `WSL_DISTRO` in `config.env` (default `crdroid16`).
+The distribution name is taken from `WSL_DISTRO` in `config.env` (default `crdroid17`).
 
 ## When a patch no longer applies
 
@@ -48,12 +48,12 @@ and the patches of this repository no longer match. Options:
 
 ## Known-good states
 
-Every release tag of this branch (e.g. `android16-r1`) comes with `manifests/known-good/<tag>.xml`:
+Every release tag of this branch (e.g. `android17-r1`) comes with `manifests/known-good/<tag>.xml`:
 the exact revision of every project of a build that I installed and tested on my phone.
 
 ```bash
-git checkout android16-r1                          # scripts and patches of that release
-bash scripts/04-sync.sh --known-good android16-r1  # exactly the sources of that release
+git checkout android17-r1                          # scripts and patches of that release
+bash scripts/04-sync.sh --known-good android17-r1  # exactly the sources of that release
 bash scripts/06-prepare.sh && bash scripts/07-build.sh
 ```
 

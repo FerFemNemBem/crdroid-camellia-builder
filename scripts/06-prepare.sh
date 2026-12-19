@@ -164,6 +164,22 @@ if url.startswith("http://"):
                 t = t.replace('base.startsWith("https://")', 'base.startsWith("https://") || base.startsWith("http://%s/")' % host, 1)
                 open(fp, "w").write(t); hit = True
     if not hit: sys.exit("HTTPS check not found in the updater code - use an https:// OTA_URL")
+# 4) Android 17 silently blocks connections into the local network for apps without
+#    ACCESS_LOCAL_NETWORK (just a timeout) - the updater needs it for an OTA server at home
+perm = "android.permission.ACCESS_LOCAL_NETWORK"
+p = os.path.join(app, "AndroidManifest.xml")
+s = open(p).read()
+if perm not in s:
+    s2 = re.sub(r"\n(\s*)<application\b", lambda m: '\n    <uses-permission android:name="%s" />\n%s<application' % (perm, m.group(1)), s, count=1)
+    if s2 == s: sys.exit("<application> not found in AndroidManifest.xml")
+    open(p, "w").write(s2)
+p = os.path.join(upd, "app/default-permissions_org.lineageos.updater.xml")
+if os.path.exists(p):
+    s = open(p).read()
+    if perm not in s:
+        s2 = s.replace("    </exception>", '        <permission name="%s" fixed="false"/>\n    </exception>' % perm, 1)
+        if s2 == s: sys.exit("</exception> not found in " + p)
+        open(p, "w").write(s2)
 PY
   then
     git -C "$UPD" add -A && git -C "$UPD" commit -q -m "$OTA_SUBJECT" -m "URL: $OTA_URL" && log "updater now uses $OTA_URL"

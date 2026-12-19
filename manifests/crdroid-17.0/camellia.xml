@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Local manifest for crDroid 12 (branch 16.0, based on LineageOS 23.2) on camellia.
+<!-- Local manifest for crDroid 13 (branch 17.0, based on LineageOS 24.0) on camellia.
      Copied to .repo/local_manifests/ by scripts/04-sync.sh. -->
 <manifest>
   <!-- Device tree, kernel and kernel modules (cristidclxvi) -->
   <project name="cristidclxvi/android_device_xiaomi_camellia"
-           path="device/xiaomi/camellia" remote="github" revision="lineage-23.2" />
+           path="device/xiaomi/camellia" remote="github" revision="lineage-24.0" />
   <project name="cristidclxvi/android_kernel_xiaomi_camellia"
-           path="kernel/xiaomi/camellia" remote="github" revision="lineage-23.2" />
+           path="kernel/xiaomi/camellia" remote="github" revision="lineage-24.0" />
   <project name="cristidclxvi/android_kernel_modules_xiaomi_camellia"
-           path="kernel/xiaomi/vendor" remote="github" revision="lineage-23.2" />
+           path="kernel/xiaomi/vendor" remote="github" revision="lineage-24.0" />
 
   <!-- Common MediaTek / Xiaomi parts from LineageOS -->
   <project name="LineageOS/android_device_mediatek_sepolicy_vndr"
@@ -18,7 +18,7 @@
   <project name="LineageOS/android_hardware_xiaomi"
            path="hardware/xiaomi" remote="github" />
 
-  <!-- MediaTek IMS (VoLTE), pinned on purpose -->
+  <!-- MediaTek IMS (VoLTE), pinned on purpose (built for Android 16, also runs on 17) -->
   <project name="cristidclxvi/android_vendor_mediatek_ims"
            path="vendor/mediatek/ims" remote="github"
            revision="32a265afc6a297b20e8c8a4c870133de0e188884" />

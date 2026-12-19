@@ -1,17 +1,17 @@
 # How it works
 
-crDroid 12 is based on LineageOS 23.2 (Android 16). Neither knows the camellia hardware;
+crDroid 13 is based on LineageOS 24.0 (Android 17). Neither knows the camellia hardware;
 that comes from the **device tree**, **kernel** and **kernel modules** maintained by
 [cristidclxvi](https://github.com/cristidclxvi), who ported the original camellia device tree of
-[dm700-devs](https://github.com/dm700-devs/device_xiaomi_camellia) to Android 16. Android 16 officially needs a newer kernel than
+[dm700-devs](https://github.com/dm700-devs/device_xiaomi_camellia) to current Android. Android 17 officially needs a newer kernel than
 camellia's 4.14 - the device tree therefore ships patches that adapt parts of Android to the old
 kernel. This builder adds the parts needed to build all of that as crDroid.
 
-## Local manifest (`manifests/crdroid-16.0/camellia.xml`)
+## Local manifest (`manifests/crdroid-17.0/camellia.xml`)
 
 | project | why |
 |---|---|
-| `cristidclxvi/android_device_xiaomi_camellia` (`lineage-23.2`) | device tree: partitions, HALs, SELinux, the list of proprietary files, the 10 required patches |
+| `cristidclxvi/android_device_xiaomi_camellia` (`lineage-24.0`) | device tree: partitions, HALs, SELinux, the list of proprietary files, the 10 required patches |
 | `cristidclxvi/android_kernel_xiaomi_camellia` | kernel 4.14 with backports |
 | `cristidclxvi/android_kernel_modules_xiaomi_camellia` | Wi-Fi, Bluetooth and other drivers for that kernel |
 | `LineageOS/android_hardware_mediatek`, `_device_mediatek_sepolicy_vndr`, `_hardware_xiaomi` | shared MediaTek / Xiaomi code |
@@ -50,7 +50,9 @@ script with an error, so nothing is silently left out.
   device tree's `proprietary-files.txt`.
 - **vendor files**: `extract-files.py` extracts ~1300 proprietary files from the stock MIUI 14
   recovery ROM. `wifi.cfg` gets the line `SapCheckPmkidInDriver 0` (WPA3 hotspot clients); the script checks it is there exactly once.
-- **updater**: only with `OTA_URL` (see [ota-server.md](ota-server.md)).
+- **updater**: only with `OTA_URL` (see [ota-server.md](ota-server.md)). Besides the URL it gets the
+  permission `ACCESS_LOCAL_NETWORK`: Android 17 silently blocks connections into the home network for
+  apps without it, so an OTA server at home would just time out.
 - **signing**: checks that own keys (with the Bluetooth line) are installed, or none with `SIGNING=test`.
 
 ## Source state

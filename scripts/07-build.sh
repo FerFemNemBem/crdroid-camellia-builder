@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
 # 07-build.sh - build crDroid for camellia and copy the result to $OUTPUT_DIR/builds/<date-time>/.
-# First build: 3-5 hours. Later builds are much faster thanks to ccache. Run it inside tmux.
+# First build: 4-6 hours. Later builds are much faster thanks to ccache. Run it inside tmux.
 #   bash scripts/07-build.sh
 set -uo pipefail
 . "$(dirname "$0")/lib.sh"
 init_log 07-build
 need_src
 
-RAM=$(free -g | awk '/Mem:/{print $2}')
-log "=== Build crDroid for $DEVICE: $(nproc) threads, $RAM GB RAM, $JOBS jobs ==="
-if [ "$RAM" -lt "$MIN_RAM_GB" ]; then
-  warn "only $RAM GB RAM (MIN_RAM_GB=$MIN_RAM_GB). The build may fail with out-of-memory errors."
+RAM=$(free -g | awk '/Mem:/{print $2}'); SWAP=$(free -g | awk '/Swap:/{print $2}')
+log "=== Build crDroid for $DEVICE: $(nproc) threads, $RAM GB RAM, $SWAP GB swap, $JOBS jobs ==="
+# Android 17: the Soong analysis (soong_build) alone takes ~46 GB; without enough swap it is killed (out of memory)
+if [ "$RAM" -lt "$MIN_RAM_GB" ] || [ $((RAM + SWAP)) -lt 80 ]; then
+  warn "only $RAM GB RAM + $SWAP GB swap (needed: $MIN_RAM_GB GB RAM, together at least 80 GB; on WSL: swap=${MIN_SWAP_GB}GB in .wslconfig, then wsl --shutdown). The build may fail with out-of-memory errors."
   if [ -t 0 ] && [ -z "${CCB_UNATTENDED:-}" ]; then read -rp "Build anyway? (y/N) " a; [ "${a,,}" = y ] || exit 1; fi
 fi
 [ -f "$KNOWN_GOOD_MARK" ] && log "source tree is pinned to known-good state $(cat "$KNOWN_GOOD_MARK")"

@@ -1,8 +1,8 @@
 # Installing the ready-made build - complete guide
 
-This page takes you from a phone with stock MIUI to the ready-made **crDroid 12 (Android 16) build** of the
-branch `android-16` from the [Releases](https://github.com/FerFemNemBem/crdroid-camellia-builder/releases) page
-(tag `android16-r…`) - for Windows and Linux. If you build the ROM yourself, use [flash.md](flash.md) instead.
+This page takes you from a phone with stock MIUI to the ready-made **crDroid 13 (Android 17) build** of the
+branch `android-17` from the [Releases](https://github.com/FerFemNemBem/crdroid-camellia-builder/releases) page
+(tag `android17-r…`) - for Windows and Linux. If you build the ROM yourself, use [flash.md](flash.md) instead.
 
 > [!WARNING]
 > **No warranty. Use at your own risk.** Unlocking the bootloader and the installation **erase
@@ -10,7 +10,7 @@ branch `android-16` from the [Releases](https://github.com/FerFemNemBem/crdroid-
 > **Never re-lock the bootloader** while a custom ROM is installed - the phone would no longer boot.
 
 > [!NOTE]
-> The ready-made build is a snapshot of crDroid 12 (Android 16), built with this branch and the default
+> The ready-made build is a snapshot of crDroid 13 (Android 17), built with this branch and the default
 > settings (public test keys, Widevine L3); version and security patch are in the release notes. It gets
 > **no regular updates**. See [What has been tested](../README.md#what-has-been-tested) and the
 > known problems (Netflix does not work, Disney+ & co. only in SD).
@@ -115,16 +115,16 @@ Allow the prompt on the phone ("Allow USB debugging?"). The phone must be listed
 ## 4. Download and check the release files
 
 From the [Releases](https://github.com/FerFemNemBem/crdroid-camellia-builder/releases) page take the newest
-release with the tag **`android16-r…`** and download into one folder (below: your *Downloads* folder):
+release with the tag **`android17-r…`** and download into one folder (below: your *Downloads* folder):
 
 | file | what |
 |---|---|
-| `crDroidAndroid-16.0-<date>-camellia-v12.<x>.zip` | the ROM (1.3 GB) |
+| `crDroidAndroid-17.0-<date>-camellia-v13.<x>.zip` | the ROM (1.2 GB) |
 | `boot.img` | boot image with the recovery - must be from the **same** release |
 | `sha256sums.txt` | checksums |
 
-Optional, for Google apps (Play Store): the newest `MindTheGapps-16.0.0-arm64-<date>.zip` from
-<https://github.com/MindTheGapps/16.0.0-arm64/releases> - not included in the release, it is
+Optional, for Google apps (Play Store): the newest `MindTheGapps-17.0.0-arm64-<date>.zip` from
+<https://github.com/MindTheGapps/17.0.0-arm64/releases> - not included in the release, it is
 Google's software.
 
 Check that the downloads are complete and unchanged:
@@ -132,7 +132,7 @@ Check that the downloads are complete and unchanged:
 **Windows (PowerShell):**
 ```powershell
 cd $HOME\Downloads
-Get-FileHash crDroidAndroid-16.0-*.zip, boot.img -Algorithm SHA256 | Format-List
+Get-FileHash crDroidAndroid-17.0-*.zip, boot.img -Algorithm SHA256 | Format-List
 Get-Content sha256sums.txt
 ```
 The `Hash` values must match the lines in `sha256sums.txt` (upper/lower case does not matter).
@@ -174,10 +174,10 @@ If `fastboot` waits forever on Windows ("waiting for any device"), install the d
 **5.3 Install the ROM** - in the recovery: **Apply update -> Apply from ADB**, then on the PC:
 
 ```powershell
-adb sideload (Get-ChildItem crDroidAndroid-16.0-*.zip).Name      # Windows (PowerShell)
+adb sideload (Get-ChildItem crDroidAndroid-17.0-*.zip).Name      # Windows (PowerShell)
 ```
 ```bash
-adb sideload crDroidAndroid-16.0-*.zip                          # Linux
+adb sideload crDroidAndroid-17.0-*.zip                          # Linux
 ```
 
 The PC may stop at **47 %** and report an error or success - both are normal, the phone shows the
@@ -187,10 +187,10 @@ real result. A warning that the package "will downgrade your system" can be acce
 ROM was installed to the other slot), then **Apply update -> Apply from ADB** and:
 
 ```powershell
-adb sideload (Get-ChildItem MindTheGapps-16.0.0-arm64-*.zip).Name   # Windows (PowerShell)
+adb sideload (Get-ChildItem MindTheGapps-17.0.0-arm64-*.zip).Name   # Windows (PowerShell)
 ```
 ```bash
-adb sideload MindTheGapps-16.0.0-arm64-*.zip                       # Linux
+adb sideload MindTheGapps-17.0.0-arm64-*.zip                       # Linux
 ```
 
 If the recovery warns about a signature, confirm with *Yes*.
@@ -202,7 +202,7 @@ If the recovery warns about a signature, confirm with *Yes*.
 The first start takes a few minutes. Then the setup wizard appears (with Google apps: sign in with
 your Google account there). Things worth checking:
 
-- *Settings -> About phone*: crDroid 12, Android 16, security patch as in the release notes
+- *Settings -> About phone*: crDroid 13, Android 17, security patch as in the release notes
 - the app *DRM Info* (Play Store) shows Widevine **L3** - that is intended, see the README
 - *Settings -> System -> Updater* says *"The update check failed"* - expected, there is no update
   server for the ready-made build

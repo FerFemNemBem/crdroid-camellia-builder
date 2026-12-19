@@ -6,14 +6,14 @@
 #   powershell -ExecutionPolicy Bypass -File scripts\windows\update.ps1 [-Build] [-Force] [-Distro <name>]
 #   -Build   build without asking if something is new
 #   -Force   build even if nothing is new
-#   -Distro  WSL distribution (default: WSL_DISTRO from config.env, otherwise "crdroid16")
+#   -Distro  WSL distribution (default: WSL_DISTRO from config.env, otherwise "crdroid17")
 param([switch]$Build, [switch]$Force, [string]$Distro)
 
 $Session = 'crdroid-update'
 $Root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 
 if (-not $Distro) {
-    $Distro = 'crdroid16'
+    $Distro = 'crdroid17'
     $cfg = Join-Path $Root 'config.env'
     if (Test-Path $cfg) {
         $line = Get-Content $cfg | Where-Object { $_ -match '^\s*WSL_DISTRO\s*=' } | Select-Object -Last 1

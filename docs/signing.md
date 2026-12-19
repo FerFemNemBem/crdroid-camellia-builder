@@ -51,7 +51,7 @@ else can create updates your phone would accept. I build my own phone with own k
 
 ### The Bluetooth trap
 
-Android 16's Bluetooth module checks its app against its own certificate list, which defaults to the
+Android's Bluetooth module checks its app against its own certificate list, which defaults to the
 AOSP *test* keys. With own keys the Bluetooth app then gets no SELinux domain and crashes
 ("Bluetooth keeps stopping"). `05-keys.sh` therefore adds
 

@@ -1,16 +1,16 @@
-# crdroid-camellia-builder - Android 16 (crDroid 12)
+# crdroid-camellia-builder - Android 17 (crDroid 13)
 
-Build **crDroid 12 (Android 16)** yourself for the **Redmi Note 10 5G / POCO M3 Pro 5G**
+Build **crDroid 13 (Android 17)** yourself for the **Redmi Note 10 5G / POCO M3 Pro 5G**
 (codename `camellia` / `camellian`, MediaTek Dimensity 700) - on Windows 10/11 with one double-click,
 or on Ubuntu 24.04 - optionally signed with your own keys and with updates from your own OTA server.
 
 > [!NOTE]
-> **This is the `android-16` branch.** The repository has one branch per Android version:
+> **This is the `android-17` branch.** The repository has one branch per Android version:
 >
 > | Branch | ROM | Base |
 > |---|---|---|
-> | **`android-16`** (this one) | crDroid 12 (Android 16) | LineageOS 23.2, device tree `lineage-23.2` |
-> | [`android-17`](https://github.com/FerFemNemBem/crdroid-camellia-builder/tree/android-17) | crDroid 13 (Android 17) | LineageOS 24.0, device tree `lineage-24.0` |
+> | [`android-16`](https://github.com/FerFemNemBem/crdroid-camellia-builder/tree/android-16) | crDroid 12 (Android 16) | LineageOS 23.2, device tree `lineage-23.2` |
+> | **`android-17`** (this one) | crDroid 13 (Android 17) | LineageOS 24.0, device tree `lineage-24.0` |
 >
 > Each branch is complete on its own. Pick one and use only that branch.
 
@@ -37,7 +37,7 @@ or on Ubuntu 24.04 - optionally signed with your own keys and with updates from 
 
 If you want to see what this guide produces before spending hours on building, take the ready-made
 build of this branch from the [Releases](https://github.com/FerFemNemBem/crdroid-camellia-builder/releases)
-page (tag `android16-r…`): built exactly with this branch and the default settings (public test keys,
+page (tag `android17-r…`): built exactly with this branch and the default settings (public test keys,
 Widevine L3), installed and tested on my phone.
 
 **Complete installation guide - from unlocking the bootloader to the first start, for Windows and
@@ -73,7 +73,7 @@ Details in [NOTICE](NOTICE).
 
 ## What you get
 
-- crDroid 12.x (Android 16, based on LineageOS 23.2), built from source on your own computer
+- crDroid 13.x (Android 17, based on LineageOS 24.0), built from source on your own computer
 - signed with the public test keys (default, nothing to manage) or with **your own release keys** (one setting, recommended for daily use)
 - the fixes of the device tree: VoLTE, gold connectivity firmware, hotspot as a repeater (Wi-Fi stays
   connected and is shared), video decoder fix, Bluetooth fixes
@@ -91,9 +91,9 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
 | Works | Not tested |
 |---|---|
 | WLAN, Bluetooth audio (pairing, music, pause/resume, reconnect) | phone calls, SMS, mobile data, VoLTE, dual SIM |
-| speaker, microphone, volume keys, local video, YouTube, Spotify, Disney+ (in SD, see below) | wired headphones, FM radio, NFC (my model has none) |
+| speaker, microphone, volume keys, local video, YouTube, Spotify, Disney+ (in SD, see below; 45 min without a problem) | wired headphones, FM radio, NFC (my model has none) |
 | camera (rear photo and video with sound, front photo), GPS, compass | other models / variants (see [requirements](docs/requirements.md)) |
-| display (brightness, auto brightness, rotation, refresh rate), fingerprint sensor, charging | long-term battery life |
+| display (brightness, auto brightness, rotation, refresh rate), fingerprint sensor, charging, charge control | long-term battery life |
 | Google account and Play Store (MindTheGapps), hotspot (phone on 2.4 GHz Wi-Fi), OTA updates from an own server | |
 
 **Known problems:**
@@ -111,19 +111,20 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
 ## Requirements in short
 
 - a PC with **8+ CPU threads (16 recommended), 32+ GB RAM (64 recommended), ~400 GB free SSD space**
+- **64 GB swap** for WSL/Linux: Android 17's build analysis alone needs about 46 GB of memory
+  (`build-all.bat` sets it up on Windows)
 - **Windows 10/11** (WSL2 is installed automatically) or **Ubuntu 24.04**
 - a phone with an **unlocked bootloader** and **MIUI 14 firmware**
 - patience: the first run takes about 4-7 hours
 
-**For reference, my numbers** (16 threads, 62 GB RAM of which 46 GB for WSL2, SATA SSD,
-100 Mbit/s DSL line):
+**For reference, my numbers** (16 threads, 62 GB RAM of which 46 GB for WSL2 plus 64 GB swap,
+SATA SSD, 100 Mbit/s DSL line):
 
 | | time | disk space |
 |---|---|---|
-| first download of the sources | 42 min | 125-150 GB |
-| first build, empty compiler cache | **4 h 25 min** | |
-| everything after the first build (sources, build output, cache) | | **about 270 GB** |
-| later builds (cache warm, few changes) | 7-60 min | +1.3 GB per finished build |
+| first build, empty compiler cache | **4 h 42 min** | |
+| everything after the first build (sources, build output, cache) | | **about 300 GB** (sources + build output + cache) |
+| later builds (cache warm, few changes) | 10-60 min | +1.2 GB per finished build |
 
 Details: [docs/requirements.md](docs/requirements.md)
 
@@ -131,26 +132,26 @@ Details: [docs/requirements.md](docs/requirements.md)
 
 **Windows 10/11 (nothing needs to be installed before):**
 
-1. Download this branch: **Code -> Download ZIP** on the `android-16` branch page (or
-   `git clone -b android-16 https://github.com/FerFemNemBem/crdroid-camellia-builder.git`) and unpack it,
-   for example to `D:\crdroid-camellia-builder-android-16`.
+1. Download this branch: **Code -> Download ZIP** on the `android-17` branch page (or
+   `git clone -b android-17 https://github.com/FerFemNemBem/crdroid-camellia-builder.git`) and unpack it,
+   for example to `D:\crdroid-camellia-builder-android-17`.
 2. Double-click **`build-all.bat`** in that folder.
 
 It installs WSL if needed (one administrator prompt, then restart Windows and double-click
 `build-all.bat` again), suggests memory settings for WSL, creates its own Ubuntu 24.04 distribution
-(`crdroid16`, you choose the folder - about 350 GB), sets it up and builds. **Then wait about
+(`crdroid17`, you choose the folder - about 350 GB), sets it up and builds. **Then wait about
 4-7 hours** - no need to watch it. With the default test keys it asks nothing more; the build runs
 inside tmux with a status bar (current step, elapsed time, disk usage). Close the window any time -
 it keeps running; double-click `build-all.bat` again to see it or to resume after an interruption.
 
-The finished ROM ends up in the folder `crdroid16-out\builds\<date-time>` next to the repository folder.
+The finished ROM ends up in the folder `crdroid17-out\builds\<date-time>` next to the repository folder.
 Install it: [docs/flash.md](docs/flash.md). Later updates: double-click `scripts\windows\update.bat`
 ([docs/updates.md](docs/updates.md)).
 
 **Ubuntu 24.04 (native):**
 
 ```bash
-git clone -b android-16 https://github.com/FerFemNemBem/crdroid-camellia-builder.git
+git clone -b android-17 https://github.com/FerFemNemBem/crdroid-camellia-builder.git
 cd crdroid-camellia-builder
 cp config.env.example config.env     # optional: adjust paths and options
 bash scripts/01-setup-host.sh        # packages, repo tool, ccache   (once)
@@ -166,7 +167,7 @@ tmux new -s build                    # recommended for the long steps
 bash scripts/04-sync.sh              # source code, ~150 GB         (1-3 h)
 bash scripts/05-keys.sh              # own signing keys - only with SIGNING=own
 bash scripts/06-prepare.sh           # patches, firmware, vendor files
-bash scripts/07-build.sh             # build                        (3-5 h the first time)
+bash scripts/07-build.sh             # build                        (4-6 h the first time)
 bash scripts/08-publish.sh           # optional: upload to your own OTA server
 ```
 

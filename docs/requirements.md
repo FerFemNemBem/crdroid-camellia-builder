@@ -6,6 +6,7 @@
 |---|---|---|
 | CPU | 8 threads | 16 threads or more |
 | RAM | 32 GB | 64 GB |
+| swap | 64 GB (Android 17's build analysis alone needs ~46 GB) | 64 GB |
 | free disk space | ~350 GB for the source tree and cache, ~15 GB for the results | an SSD; a hard disk works but is very slow |
 | operating system | Ubuntu 24.04 (native) | or Windows 10/11 with WSL2 |
 | internet | the first download is about 100 GB | a stable connection |
@@ -14,20 +15,22 @@ Other Linux distributions may work but are not tested.
 
 ### Measured on my PC
 
-16 CPU threads, 62 GB RAM (50 GB assigned to WSL2), SATA SSD, internet via a **100 Mbit/s DSL line**.
-Values from a complete run of `build-all.sh` on a fresh WSL distribution, following this guide (18.11.2026, crDroid 12.14):
+16 CPU threads, 62 GB RAM (46 GB assigned to WSL2, plus 64 GB swap), SATA SSD, internet via a
+**100 Mbit/s DSL line**. Values from the first crDroid 13.2 build (18.12.2026):
 
 | step | time | disk space |
 |---|---|---|
 | stock ROM + MindTheGapps download (`03-download.sh`) | 6 min | ~4 GB |
-| first download of the sources (`04-sync.sh`) | 42 min | 125-150 GB |
-| first build with an empty compiler cache (`07-build.sh`) | 4 h 25 min | |
-| **whole first run (`build-all.sh`)** | **5 h 17 min** | **about 270 GB** (sources + build output + cache) |
-| later builds | 7-15 min (cache warm) up to ~2 h (big crDroid update) | +1.3 GB per finished build in `OUTPUT_DIR` |
+| first download of the sources (`04-sync.sh`) | 45-60 min | 125-150 GB |
+| first build with an empty compiler cache (`07-build.sh`) | 4 h 42 min | |
+| **whole first run (`build-all.sh`)** | **about 5 h 45 min** | **about 300 GB** (sources + build output + cache) |
+| later builds | 10-60 min (cache warm) up to ~2 h (big crDroid update) | +1.2 GB per finished build in `OUTPUT_DIR` |
 
-The finished ROM (ZIP) is about 1.3 GB.
+The finished ROM (ZIP) is about 1.2 GB. Peak memory use is the *Soong analysis* at the start of the
+build (~46 GB in one process): with less RAM it runs from swap - slower, but it works. Without enough
+swap the process is killed ("out of memory").
 
-Breakdown of the 270 GB: sources ~125 GB, build output (`out/`) ~130 GB, compiler cache ~12 GB after
+Breakdown: sources ~130 GB, build output (`out/`) ~140 GB, compiler cache ~12 GB after
 the first build (grows with later builds up to `CCACHE_SIZE`, default 50 GB). Add ~4 GB of downloads. On a slower computer, a hard
 disk or a slower connection, multiply the times accordingly - and plan for 350-400 GB.
 

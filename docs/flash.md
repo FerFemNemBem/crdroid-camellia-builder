@@ -112,13 +112,13 @@ camellia has no anti-rollback protection, so switching between MIUI 14 versions 
 - battery charged to at least 50 %
 - open the terminal / PowerShell **in the build folder**, so the commands below work as they are.
   The folder is `<OUTPUT_DIR>/builds/<date>-<time>`, the Google apps are in `<OUTPUT_DIR>/downloads`.
-  Example with `OUTPUT_DIR="/mnt/d/crdroid16-out"`:
+  Example with `OUTPUT_DIR="/mnt/d/crdroid17-out"`:
 
   ```powershell
-  cd D:\crdroid16-out\builds\20261118-1919          # Windows (PowerShell)
+  cd D:\crdroid17-out\builds\20261218-1753          # Windows (PowerShell)
   ```
   ```bash
-  cd /mnt/d/crdroid16-out/builds/20261118-1919         # Linux / WSL path of the same folder
+  cd /mnt/d/crdroid17-out/builds/20261218-1753         # Linux / WSL path of the same folder
   ```
 
 > [!TIP]
@@ -144,7 +144,7 @@ are installed with `adb sideload`** from the recovery (steps 3 and 4). Do not si
 3. **Apply update -> Apply from ADB**, then on the PC:
 
    ```
-   adb sideload crDroidAndroid-16.0-20261118-camellia-v12.14.zip
+   adb sideload crDroidAndroid-17.0-<date>-camellia-v13.<x>.zip
    ```
    (use the exact file name from your build folder - the `Tab` key completes it)
 
@@ -155,7 +155,7 @@ are installed with `adb sideload`** from the recovery (steps 3 and 4). Do not si
    to the other slot), then **Apply update -> Apply from ADB** and
 
    ```
-   adb sideload ../../downloads/MindTheGapps-16.0.0-arm64-20261023_034858.zip
+   adb sideload ../../downloads/MindTheGapps-17.0.0-arm64-<date>.zip
    ```
 
    `03-download.sh` already downloaded it to `<OUTPUT_DIR>/downloads/` (default `WITH_GAPPS=true`);

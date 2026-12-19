@@ -1,6 +1,6 @@
 # Known-good states
 
-One file per release tag of this branch (for example `android16-r1.xml`): the output of `repo manifest -r`
+One file per release tag of this branch (for example `android17-r1.xml`): the output of `repo manifest -r`
 right after the sync of a build that I installed and tested on my phone. It pins every project
 (crDroid, device tree, kernel) to an exact commit.
 
