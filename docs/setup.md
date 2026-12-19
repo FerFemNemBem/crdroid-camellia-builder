@@ -39,6 +39,10 @@ processors=16
 swap=16GB
 ```
 
+**PCs with less than 48 GB RAM** (for example a 32 GB laptop): `build-all.bat` leaves Windows only
+8 GB, gives WSL the rest (~24 GB) and at least 32 GB swap; the number of parallel jobs is limited to
+one per 2 GB RAM. The build works but takes clearly longer, and the PC should do nothing else meanwhile.
+
 The settings apply to every WSL distribution and take effect after `wsl --shutdown`. **This stops all
 running WSL distributions**, so `build-all.bat` asks before.
 

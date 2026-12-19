@@ -12,7 +12,7 @@ OUTPUT_DIR="$HOME/crdroid-out"
 JOBS=""
 SYNC_JOBS=6
 CCACHE_SIZE="50G"
-MIN_RAM_GB=30
+MIN_RAM_GB=20
 WITH_GAPPS=true
 WIDEVINE_L3=true
 SIGNING="test"
@@ -61,7 +61,11 @@ export PATH="$HOME/bin:$PATH"
 export USE_CCACHE=1 CCACHE_EXEC=/usr/bin/ccache CCACHE_DIR=$WORK_DIR/ccache
 # one cache for every tree below WORK_DIR
 export CCACHE_BASEDIR=$WORK_DIR CCACHE_NOHASHDIR=1
-[ -n "$JOBS" ] || JOBS=$(nproc)
+# default: one job per CPU thread, but at most one per 2 GB RAM (fewer out-of-memory crashes on small PCs)
+if [ -z "$JOBS" ]; then
+  JOBS=$(nproc); _ram=$(free -g | awk '/Mem:/{print $2}')
+  if [ "${_ram:-0}" -gt 0 ] && [ $((_ram / 2)) -lt "$JOBS" ]; then JOBS=$((_ram / 2 > 4 ? _ram / 2 : 4)); fi
+fi
 
 # ---------- helpers ----------
 LOG=/dev/null
