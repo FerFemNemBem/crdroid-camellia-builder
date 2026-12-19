@@ -91,7 +91,7 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
 | Works | Not tested |
 |---|---|
 | WLAN, Bluetooth audio (pairing, music, pause/resume, reconnect) | phone calls, SMS, mobile data, VoLTE, dual SIM |
-| speaker, microphone, volume keys, local video, YouTube, Spotify, Disney+ (in SD, see below) | wired headphones, FM radio, NFC (my model has none) |
+| speaker, microphone, volume keys, local video, YouTube, Spotify, Disney+ (in SD, see below) | wired headphones, FM radio, NFC |
 | camera (rear photo and video with sound, front photo), GPS, compass | other models / variants (see [requirements](docs/requirements.md)) |
 | display (brightness, auto brightness, rotation, refresh rate), fingerprint sensor, charging | long-term battery life |
 | Google account and Play Store (MindTheGapps), hotspot (phone on 2.4 GHz Wi-Fi), OTA updates from an own server | |
