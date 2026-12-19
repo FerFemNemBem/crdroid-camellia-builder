@@ -13,7 +13,7 @@ branch `android-17` from the [Releases](https://github.com/FerFemNemBem/crdroid-
 > The ready-made build is a snapshot of crDroid 13 (Android 17), built with this branch and the default
 > settings (public test keys, Widevine L3); version and security patch are in the release notes. It gets
 > **no regular updates**. See [What has been tested](../README.md#what-has-been-tested) and the
-> known problems (Netflix does not work, Disney+ & co. only in SD).
+> known problems (Disney+ & co. only in SD).
 
 ## Overview
 

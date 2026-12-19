@@ -91,10 +91,10 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
 | Works | Not tested |
 |---|---|
 | WLAN, Bluetooth audio (pairing, music, pause/resume, reconnect) | phone calls, SMS, mobile data, VoLTE, dual SIM |
-| speaker, microphone, volume keys, local video, YouTube, Spotify, Disney+ (in SD, see below; 45 min without a problem) | wired headphones, FM radio, NFC (my model has none) |
-| camera (rear photo and video with sound, front photo), GPS, compass | other models / variants (see [requirements](docs/requirements.md)) |
+| speaker, microphone, volume keys, local video, YouTube, Spotify, Disney+ (in SD, see below; 45 min without a problem), Netflix | wired headphones, FM radio |
+| camera (rear photo and video with sound, front photo), GPS, compass, NFC | other models / variants (see [requirements](docs/requirements.md)) |
 | display (brightness, auto brightness, rotation, refresh rate), fingerprint sensor, charging, charge control | long-term battery life |
-| Google account and Play Store (MindTheGapps), hotspot (phone on 2.4 GHz Wi-Fi), OTA updates from an own server | |
+| Google account and Play Store (MindTheGapps), hotspot (phone on 2.4 GHz Wi-Fi) | OTA updates from an own server (Android 17 needs an extra permission, `06-prepare.sh` adds it - check on the phone pending) |
 
 **Known problems:**
 - **Widevine L1 / HD streaming**: with Widevine L1, Disney+ refuses playback ("something went wrong"): the licence is obtained (Widevine L1 works,
@@ -104,9 +104,9 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
   firmware. Reported upstream / under investigation. **Therefore the build uses Widevine L3 by
   default** (`WIDEVINE_L3=true` in `config.env`): Disney+ and similar apps play, but only in SD.
   Set it to `false` once the kernel is fixed.
-- **Netflix** may refuse the login on some setups. The app queries Google's Play Integrity, and a phone
-  with an unlocked bootloader only passes *basic integrity*, not *device integrity* - this part affects
-  practically every custom ROM.
+- **Netflix** logs in and plays on my phone (crDroid 13.2, built with my own keys; not yet checked with
+  the test keys). The app queries Google's Play Integrity, and a phone with an unlocked bootloader only
+  passes *basic integrity* - so this can change with any app update, as on practically every custom ROM.
 
 ## Requirements in short
 
