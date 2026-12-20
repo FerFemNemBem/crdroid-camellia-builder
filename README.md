@@ -91,11 +91,20 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
 
 | Works | Not tested |
 |---|---|
-| WLAN, Bluetooth audio (pairing, music, pause/resume, reconnect) | phone calls, SMS, mobile data, VoLTE, dual SIM |
+| WLAN, Bluetooth audio (pairing, music, pause/resume, reconnect) | phone calls, SMS, mobile data, VoLTE, dual SIM (on my phone - see the user test below) |
 | speaker, microphone, volume keys, local video, YouTube, Spotify, Disney+ (in SD, see below; 45 min without a problem), Netflix | wired headphones, FM radio |
 | camera (rear photo and video with sound, front photo), GPS, compass, NFC | other models / variants (see [requirements](docs/requirements.md)) |
 | display (brightness, auto brightness, rotation, refresh rate), fingerprint sensor, charging, charge control | long-term battery life |
 | Google account and Play Store (MindTheGapps), hotspot (phone on 2.4 GHz Wi-Fi), OTA updates from an own server (Android 17 needs an extra permission, `06-prepare.sh` adds it) | |
+
+**Tested by a user** with the ready-made build `android17-r1` on a **Redmi Note 10T 5G (M2103K19I, India)**
+with a SIM card (Jio), December 2026:
+
+| Works | Problems |
+|---|---|
+| phone calls (incoming and outgoing), receiving SMS, VoLTE, mobile data on LTE | **no 5G** - stays on LTE; Jio uses 5G standalone (SA), which seems not to be enabled for this device yet |
+| first boot about 34 s | sending an SMS crashed the messaging app and rebooted the phone once (the SMS was sent; afterwards it worked) - under investigation |
+| | with two SIM cards mobile data showed "unavailable" (may be specific to that phone) |
 
 **Known problems:**
 - **Widevine L1 / HD streaming**: with Widevine L1, Disney+ refuses playback ("something went wrong"): the licence is obtained (Widevine L1 works,
