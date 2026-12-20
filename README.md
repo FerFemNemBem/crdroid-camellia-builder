@@ -38,7 +38,8 @@ or on Ubuntu 24.04 - optionally signed with your own keys and with updates from 
 If you want to see what this guide produces before spending hours on building, take the ready-made
 build of this branch from the [Releases](https://github.com/FerFemNemBem/crdroid-camellia-builder/releases)
 page (tag `android16-r…`): built exactly with this branch and the default settings (public test keys,
-Widevine L3), installed and tested on my phone.
+Widevine L3) on a fresh WSL distribution. crDroid 12 from the same scripts, built with my own keys, ran on
+my phone (see [What has been tested](#what-has-been-tested)).
 
 **Complete installation guide - from unlocking the bootloader to the first start, for Windows and
 Linux: [docs/install-example.md](docs/install-example.md)**
@@ -124,6 +125,9 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
 | first build, empty compiler cache | **4 h 25 min** | |
 | everything after the first build (sources, build output, cache) | | **about 270 GB** |
 | later builds (cache warm, few changes) | 7-60 min | +1.3 GB per finished build |
+
+On a **laptop with 32 GB RAM** (12 threads, 22 GB for WSL2 + 32 GB swap) the whole first run took
+**12 h 39 min** (build alone 10 h 40 min), using about 265 GB.
 
 Details: [docs/requirements.md](docs/requirements.md)
 

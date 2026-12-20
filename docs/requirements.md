@@ -31,6 +31,22 @@ Breakdown of the 270 GB: sources ~125 GB, build output (`out/`) ~130 GB, compile
 the first build (grows with later builds up to `CCACHE_SIZE`, default 50 GB). Add ~4 GB of downloads. On a slower computer, a hard
 disk or a slower connection, multiply the times accordingly - and plan for 350-400 GB.
 
+### Measured on a 32 GB laptop
+
+12 CPU threads, 32 GB RAM - `build-all.bat` gave WSL2 22 GB plus 32 GB swap and limited the build to
+11 parallel jobs. Complete run of `build-all.bat` on a fresh WSL distribution (19./20.12.2026,
+crDroid 12.14; the PC shared the same DSL line during the download):
+
+| step | time |
+|---|---|
+| stock ROM + MindTheGapps download | 24 min |
+| first download of the sources | 1 h 33 min |
+| first build with an empty compiler cache | **10 h 40 min** |
+| **whole first run** | **12 h 39 min**, about 265 GB |
+
+It works, but the laptop is busy with nothing else for half a day. Leave it plugged in and switch
+off sleep mode while it builds.
+
 ## Phone
 
 The device tree covers **camellia / camellian**:
