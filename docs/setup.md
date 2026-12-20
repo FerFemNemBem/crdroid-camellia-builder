@@ -21,7 +21,7 @@ at any time):
 |---|---|---|
 | WSL | installs WSL if it is missing | confirm the administrator prompt, **restart Windows**, double-click `build-all.bat` again |
 | memory | suggests values for `C:\Users\<you>\.wslconfig` (see below) and writes them if you agree (old file kept as `.wslconfig.backup`) | answer two questions |
-| distribution | downloads Ubuntu 24.04 and creates the WSL distribution `crdroid17` - your other distributions are not touched | choose the folder for its virtual disk (~450 GB, ideally SSD) |
+| distribution | downloads Ubuntu 24.04 and creates the WSL distribution `crdroid-camellia-17` - your other distributions are not touched | choose the folder for its virtual disk (~450 GB, ideally SSD) |
 | config.env | creates `config.env` from `config.env.example`; finished builds go to `crdroid17-out` next to the repository folder | - |
 | Ubuntu | `scripts/01-setup-host.sh`: build packages, `repo` tool, ccache; creates your Linux user (named after your Windows user, sudo without password) | - |
 | build | `scripts/build-all.sh` inside tmux: check, downloads, sources, keys, prepare, build | wait several hours |
@@ -60,7 +60,7 @@ running WSL distributions**, so `build-all.bat` asks before.
 ### Working inside the distribution
 
 You only need this for manual steps (step-by-step build, troubleshooting). Open the distribution
-from PowerShell with `wsl -d crdroid17`. You start in your Linux home folder; type **`ccb`** (a
+from PowerShell with `wsl -d crdroid-camellia-17`. You start in your Linux home folder; type **`ccb`** (a
 shortcut installed by the setup) to jump into the repository folder. Windows drives appear under
 `/mnt/` with a **lower-case letter**: `D:\crdroid-camellia-builder-android-17` is
 `/mnt/d/crdroid-camellia-builder-android-17`.
@@ -116,7 +116,7 @@ All settings are explained in the file. The most important ones:
 | `WIDEVINE_L3` | Widevine L3 instead of L1 (default on: L1 cannot play DRM video with the current kernel; L3 plays in SD) |
 | `SIGNING` | `test` (default, nothing to manage) or `own` (recommended for daily use and OTA), see [signing.md](signing.md) - decide before the first installation |
 | `OTA_URL` / `OTA_UPLOAD` | only for your own update server, see [ota-server.md](ota-server.md) |
-| `WSL_DISTRO` | name of the WSL distribution (default `crdroid17`) |
+| `WSL_DISTRO` | name of the WSL distribution (default `crdroid-camellia-17`) |
 
 Then check everything (inside the repository folder - `ccb`):
 

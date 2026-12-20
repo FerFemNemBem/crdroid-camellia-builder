@@ -141,7 +141,7 @@ Details: [docs/requirements.md](docs/requirements.md)
 
 It installs WSL if needed (one administrator prompt, then restart Windows and double-click
 `build-all.bat` again), suggests memory settings for WSL, creates its own Ubuntu 24.04 distribution
-(`crdroid17`, you choose the folder - about 450 GB), sets it up and builds. **Then wait about
+(`crdroid-camellia-17`, you choose the folder - about 450 GB), sets it up and builds. **Then wait about
 6-10 hours** - no need to watch it. With the default test keys it asks nothing more; the build runs
 inside tmux with a status bar (current step, elapsed time, disk usage). Close the window any time -
 it keeps running; double-click `build-all.bat` again to see it or to resume after an interruption.
