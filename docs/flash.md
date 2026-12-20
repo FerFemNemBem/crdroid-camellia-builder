@@ -175,9 +175,11 @@ that is expected: camellia has no official crDroid builds, so there is nothing t
 - without: same as above, but **without Format data**: boot into recovery
   (`adb reboot recovery`), *Apply update -> Apply from ADB*, sideload the new ZIP, reboot.
   This only works for builds signed with the **same keys**.
-  **If you use GApps, sideload MindTheGapps again in the same recovery session, before rebooting**:
-  an update replaces the whole system and the Google apps live there, not in your data. If you
-  rebooted first and the Play Store crashes, go back to recovery and sideload them - no format needed.
+  **If you use GApps, install MindTheGapps again after every ROM update, before the first start**:
+  an update replaces the whole system and the Google apps live there, not in your data - they are
+  not reliably carried over. After the ROM: **Advanced -> Reboot to recovery** (the new system is on
+  the other slot), **Apply update -> Apply from ADB**, sideload MindTheGapps, then reboot.
+  Forgot it and the Play Store crashes? See [troubleshooting.md](troubleshooting.md) - no format needed.
 
 Switching from another ROM (or from builds with other keys) always requires Format data.
 

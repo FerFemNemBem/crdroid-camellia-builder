@@ -212,7 +212,8 @@ your Google account there). Things worth checking:
 The ready-made build gets **no regular updates**. To stay current, build crDroid yourself with this
 branch ([README](../README.md#quick-start)) - with the default **test keys** you can install your
 own build over the ready-made build **without erasing the phone** (sideload as described in
-[flash.md -> Updating later](flash.md#updating-later), Google apps again in the same recovery session).
+[flash.md -> Updating later](flash.md#updating-later); install MindTheGapps again after every ROM
+update, before the first start).
 
 ## If something goes wrong
 

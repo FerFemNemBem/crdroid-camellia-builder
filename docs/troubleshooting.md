@@ -133,6 +133,13 @@ cannot handle Android's UI and video on Vulkan (found by fieldmar). Set it back 
 
 **Sideload stops at 47 %** - normal. The phone shows the real result.
 
+**Play Store crashes right after opening; logcat: `SecurityException: You either need MANAGE_USERS or
+CREATE_USERS permission to: query users`** - the Google apps are missing from the system, usually after
+a ROM update without installing MindTheGapps again. The Play Store that updated itself into your data
+is still there, but without the system copy it gets no privileged permissions. Check with
+`adb shell pm list packages -s | grep -E "vending|gms"` (empty = missing). Fix: `adb reboot sideload`,
+sideload MindTheGapps, reboot - apps and data stay. Do **not** uninstall the Play Store.
+
 **Updater says "The update check failed. Try again later"** - normal without an own OTA server
 (`OTA_URL` empty, also in the ready-made build): there are no official crDroid builds for camellia.
 Update by sideloading, see [flash.md](flash.md#updating-later). **With** an own OTA server on
