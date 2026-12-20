@@ -39,6 +39,7 @@ MANIFEST=$CCB_ROOT/manifests/crdroid-16.0/camellia.xml
 LUNCH_TARGET=lineage_camellia-bp4a-userdebug
 ZIP_PATTERN="crDroidAndroid-16.0-*-$DEVICE-*.zip"
 GAPPS_REPO=MindTheGapps/16.0.0-arm64    # GitHub releases of the matching MindTheGapps
+DISK_GB=350                            # free space needed for the source tree, build output and cache (WSL: its virtual disk)
 MIN_SWAP_GB=16                          # recommended swap (.wslconfig)
 # Stock MIUI 14 Global recovery ROM - source of the proprietary vendor files
 STOCK_VERSION=V14.0.6.0.TKSMIXM

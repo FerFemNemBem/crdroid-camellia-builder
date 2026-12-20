@@ -2,7 +2,7 @@
 # Start it with a double-click on build-all.bat in the repository folder. It
 #   1. installs WSL if it is missing (one administrator prompt, then restart Windows and start build-all.bat again)
 #   2. suggests WSL memory/swap settings in %USERPROFILE%\.wslconfig and applies them if you agree
-#   3. creates its own WSL distribution (Ubuntu 24.04) in a folder you choose (needs ~350 GB)
+#   3. creates its own WSL distribution (Ubuntu 24.04) in a folder you choose (needs DISK_GB from lib.sh)
 #   4. creates config.env (results go to a Windows folder next to this repository) if it does not exist
 #   5. sets up Ubuntu (scripts/01-setup-host.sh, no questions)
 #   6. runs scripts/build-all.sh: check, downloads, sources, keys, prepare, build (several hours, inside tmux)
@@ -31,6 +31,7 @@ function LibValue($name) {
 }
 $Android = LibValue 'ANDROID_VERSION'
 $SwapGB  = [int](LibValue 'MIN_SWAP_GB')
+$DiskGB  = [int](LibValue 'DISK_GB')
 if (-not $Distro) { $Distro = CfgValue 'WSL_DISTRO' "crdroid$Android" }
 Write-Host "crdroid-camellia-builder - Android $Android - WSL distribution '$Distro'" -ForegroundColor Cyan
 Write-Host "Repository: $Root"
@@ -98,14 +99,14 @@ if ((Distros) -contains $Distro) { Write-Host 'exists' }
 else {
     if (-not $Location) {
         $def = Join-Path ((Split-Path $Root -Qualifier) + '\') "WSL\$Distro"
-        Write-Host 'The distribution needs about 350 GB, preferably on an SSD.'
+        Write-Host "The distribution needs about $DiskGB GB, preferably on an SSD."
         $Location = Read-Host "Folder for its virtual disk [$def]"
         if (-not $Location) { $Location = $def }
     }
     New-Item -ItemType Directory -Force -Path $Location | Out-Null
     $free = [math]::Floor((Get-PSDrive -Name (Split-Path $Location -Qualifier).TrimEnd(':')).Free / 1GB)
-    if ($free -lt 350) {
-        $a = Read-Host "Only $free GB free on $(Split-Path $Location -Qualifier) (about 350 GB needed). Continue anyway? (y/N)"
+    if ($free -lt $DiskGB) {
+        $a = Read-Host "Only $free GB free on $(Split-Path $Location -Qualifier) (about $DiskGB GB needed). Continue anyway? (y/N)"
         if ($a -ne 'y') { Finish 1 }
     }
     # the newest Ubuntu 24.04 WSL image (ubuntu-24.04.x-wsl-amd64.wsl, a tar archive), checked against SHA256SUMS

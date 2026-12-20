@@ -24,8 +24,8 @@ if is_wsl && [[ $(realpath -m "$WORK_DIR") == /mnt/* ]]; then
   bad "WORK_DIR=$WORK_DIR is on a Windows drive - this is extremely slow and breaks the build. Use a path in \$HOME."
 fi
 free_gb() { df -BG --output=avail "$1" 2>/dev/null | tail -1 | tr -dc 0-9; }
-F=$(free_gb "$WORK_DIR"); [ "${F:-0}" -ge 300 ] && ok "$F GB free for WORK_DIR ($WORK_DIR)" || \
-  { [ -d "$SRC/.repo" ] && hint "$F GB free for WORK_DIR (tree already exists)" || bad "${F:-?} GB free for WORK_DIR ($WORK_DIR), 300 GB needed"; }
+F=$(free_gb "$WORK_DIR"); [ "${F:-0}" -ge "$DISK_GB" ] && ok "$F GB free for WORK_DIR ($WORK_DIR)" || \
+  { [ -d "$SRC/.repo" ] && hint "$F GB free for WORK_DIR (tree already exists)" || bad "${F:-?} GB free for WORK_DIR ($WORK_DIR), $DISK_GB GB needed"; }
 F=$(free_gb "$OUTPUT_DIR"); [ "${F:-0}" -ge 15 ] && ok "$F GB free for OUTPUT_DIR ($OUTPUT_DIR)" || bad "${F:-?} GB free for OUTPUT_DIR ($OUTPUT_DIR), 15 GB needed"
 
 for t in repo git git-lfs ccache python3 make zip unzip lz4 xxd openssl rsync curl gpg tmux; do
