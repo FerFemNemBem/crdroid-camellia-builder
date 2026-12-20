@@ -98,13 +98,13 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
 | Google account and Play Store (MindTheGapps), hotspot (phone on 2.4 GHz Wi-Fi), OTA updates from an own server (Android 17 needs an extra permission, `06-prepare.sh` adds it) | |
 
 **Tested by a user** with the ready-made build `android17-r1` on a **Redmi Note 10T 5G (M2103K19I, India)**
-with a SIM card (Jio), December 2026:
+with SIM cards from Jio and Airtel, December 2026:
 
 | Works | Problems |
 |---|---|
-| phone calls (incoming and outgoing), receiving SMS, VoLTE, mobile data on LTE | **no 5G** - stays on LTE; Jio uses 5G standalone (SA), which seems not to be enabled for this device yet |
-| first boot about 34 s | sending an SMS crashed the messaging app and rebooted the phone once (the SMS was sent; afterwards it worked) - under investigation |
-| | with two SIM cards mobile data showed "unavailable" (may be specific to that phone) |
+| phone calls (incoming and outgoing), SMS (sending and receiving), VoLTE, mobile data on LTE | **no 5G standalone (SA)**: Jio (SA only) stays on LTE, although Jio 5G worked on stock MIUI and crDroid 9/10 on the same phone |
+| **5G NSA** (Airtel) | sending an SMS crashed the messaging app and rebooted the phone once (the SMS was sent); not seen again since |
+| first boot about 34 s | with two SIM cards mobile data showed "unavailable" (may be specific to that phone) |
 
 **Known problems:**
 - **Widevine L1 / HD streaming**: with Widevine L1, Disney+ refuses playback ("something went wrong"): the licence is obtained (Widevine L1 works,
