@@ -21,7 +21,7 @@ at any time):
 |---|---|---|
 | WSL | installs WSL if it is missing | confirm the administrator prompt, **restart Windows**, double-click `build-all.bat` again |
 | memory | suggests values for `C:\Users\<you>\.wslconfig` (see below) and writes them if you agree (old file kept as `.wslconfig.backup`) | answer two questions |
-| distribution | downloads Ubuntu 24.04 and creates the WSL distribution `crdroid17` - your other distributions are not touched | choose the folder for its virtual disk (~350 GB, ideally SSD) |
+| distribution | downloads Ubuntu 24.04 and creates the WSL distribution `crdroid17` - your other distributions are not touched | choose the folder for its virtual disk (~450 GB, ideally SSD) |
 | config.env | creates `config.env` from `config.env.example`; finished builds go to `crdroid17-out` next to the repository folder | - |
 | Ubuntu | `scripts/01-setup-host.sh`: build packages, `repo` tool, ccache; creates your Linux user (named after your Windows user, sudo without password) | - |
 | build | `scripts/build-all.sh` inside tmux: check, downloads, sources, keys, prepare, build | wait several hours |
@@ -110,7 +110,7 @@ All settings are explained in the file. The most important ones:
 
 | setting | meaning |
 |---|---|
-| `WORK_DIR` | source tree, cache and keys (~300 GB, Linux file system) |
+| `WORK_DIR` | source tree, cache and keys (~400 GB, Linux file system) |
 | `OUTPUT_DIR` | finished builds, downloads, logs; on WSL a Windows drive is handy, e.g. `/mnt/d/crdroid17-out` (= `D:\crdroid17-out`, lower-case letter!) |
 | `WITH_GAPPS` | download MindTheGapps (default on; they are never built in) |
 | `WIDEVINE_L3` | Widevine L3 instead of L1 (default on: L1 cannot play DRM video with the current kernel; L3 plays in SD) |

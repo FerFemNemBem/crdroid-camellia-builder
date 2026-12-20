@@ -7,7 +7,7 @@
 | CPU | 8 threads | 16 threads or more |
 | RAM | 32 GB (the PC then does nothing else while building) | 64 GB |
 | swap | 64 GB (Android 17's build analysis alone needs ~46 GB) | 64 GB |
-| free disk space | ~350 GB for the source tree and cache, ~15 GB for the results | an SSD; a hard disk works but is very slow |
+| free disk space | ~450 GB for the source tree, build output and cache (WSL: its virtual disk), ~15 GB for the results | an SSD; a hard disk works but is very slow |
 | operating system | Ubuntu 24.04 (native) | or Windows 10/11 with WSL2 |
 | internet | the first download is about 100 GB | a stable connection |
 
@@ -15,24 +15,32 @@ Other Linux distributions may work but are not tested.
 
 ### Measured on my PC
 
-16 CPU threads, 62 GB RAM (46 GB assigned to WSL2, plus 64 GB swap), SATA SSD, internet via a
-**100 Mbit/s DSL line**. Values from the first crDroid 13.2 build (18.12.2026):
+16 CPU threads, 62 GB RAM (45 GB assigned to WSL2, plus 64 GB swap), SATA SSD, internet via a
+**100 Mbit/s DSL line**. Values from a complete run of `build-all.bat` on a fresh WSL distribution,
+exactly as described in this guide (19./20.12.2026, crDroid 13.2):
 
 | step | time | disk space |
 |---|---|---|
 | stock ROM + MindTheGapps download (`03-download.sh`) | 6 min | ~4 GB |
-| first download of the sources (`04-sync.sh`) | 45-60 min | 125-150 GB |
-| first build with an empty compiler cache (`07-build.sh`) | 4 h 42 min | |
-| **whole first run (`build-all.sh`)** | **about 5 h 45 min** | **about 300 GB** (sources + build output + cache) |
+| first download of the sources (`04-sync.sh`) | 1 h 54 min + 3 h of retries (see below) | ~150 GB |
+| first build with an empty compiler cache (`07-build.sh`) | 4 h 25 min | |
+| **whole first run (`build-all.sh`)** | **9 h 34 min** | **WSL virtual disk: 409 GB** after the first build |
 | later builds | 10-60 min (cache warm) up to ~2 h (big crDroid update) | +1.2 GB per finished build in `OUTPUT_DIR` |
+
+The download hit something that can happen to anyone: the two biggest repositories (the clang and
+Rust toolchains from Google's servers, several GB each) were cut off by the server twice
+("Connection reset by peer"). `04-sync.sh` retried on its own and got them in the third attempt -
+that alone took 3 hours (for the last part a second build shared the DSL line). Without it, the
+whole first run would have taken about 6 h 30 min.
 
 The finished ROM (ZIP) is about 1.2 GB. Peak memory use is the *Soong analysis* at the start of the
 build (~46 GB in one process): with less RAM it runs from swap - slower, but it works. Without enough
 swap the process is killed ("out of memory").
 
-Breakdown: sources ~130 GB, build output (`out/`) ~140 GB, compiler cache ~12 GB after
-the first build (grows with later builds up to `CCACHE_SIZE`, default 50 GB). Add ~4 GB of downloads. On a slower computer, a hard
-disk or a slower connection, multiply the times accordingly - and plan for 350-400 GB.
+The WSL virtual disk (`ext4.vhdx`) also keeps the space of temporary files deleted during the build;
+it does not shrink by itself. The compiler cache was 12.4 GB after the first build (grows with later
+builds up to `CCACHE_SIZE`, default 50 GB). On a slower computer, a hard disk or a slower connection,
+multiply the times accordingly - and plan for 450 GB.
 
 ## Phone
 

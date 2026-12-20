@@ -38,7 +38,7 @@ in `.wslconfig` (then `wsl --shutdown`), or lower `JOBS` in `config.env`.
 analysis needs ~46 GB in a single process. RAM plus swap must be at least ~80 GB: set `swap=64GB` in
 `.wslconfig` (then `wsl --shutdown`; `build-all.bat` suggests it). Lowering `JOBS` does not help here.
 
-**Disk full** - the tree needs ~300 GB.
+**Disk full** - source tree, build output and cache need ~400 GB (on WSL: the virtual disk grows to ~410 GB).
 
 **WSL: deleted files, but the disk file on Windows stays big** - the virtual disk (`ext4.vhdx`) grows
 automatically but does not shrink by itself. Automatic reclaiming for "sparse" disks is still

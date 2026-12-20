@@ -110,20 +110,21 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
 
 ## Requirements in short
 
-- a PC with **8+ CPU threads (16 recommended), 32+ GB RAM (64 recommended), ~400 GB free SSD space**
+- a PC with **8+ CPU threads (16 recommended), 32+ GB RAM (64 recommended), ~450 GB free SSD space**
 - **64 GB swap** for WSL/Linux: Android 17's build analysis alone needs about 46 GB of memory
   (`build-all.bat` sets it up on Windows)
 - **Windows 10/11** (WSL2 is installed automatically) or **Ubuntu 24.04**
 - a phone with an **unlocked bootloader** and **MIUI 14 firmware**
-- patience: the first run takes about 4-7 hours
+- patience: the first run takes about 6-10 hours
 
-**For reference, my numbers** (16 threads, 62 GB RAM of which 46 GB for WSL2 plus 64 GB swap,
-SATA SSD, 100 Mbit/s DSL line):
+**For reference, my numbers** (16 threads, 62 GB RAM of which 45 GB for WSL2 plus 64 GB swap,
+SATA SSD, 100 Mbit/s DSL line; complete run of `build-all.bat` on a fresh WSL distribution):
 
 | | time | disk space |
 |---|---|---|
-| first build, empty compiler cache | **4 h 42 min** | |
-| everything after the first build (sources, build output, cache) | | **about 300 GB** (sources + build output + cache) |
+| first download of the sources | 1 h 54 min (+3 h of automatic retries, see requirements) | ~150 GB |
+| first build, empty compiler cache | **4 h 25 min** | |
+| whole first run | **9 h 34 min** | WSL virtual disk **409 GB** |
 | later builds (cache warm, few changes) | 10-60 min | +1.2 GB per finished build |
 
 Details: [docs/requirements.md](docs/requirements.md)
@@ -139,8 +140,8 @@ Details: [docs/requirements.md](docs/requirements.md)
 
 It installs WSL if needed (one administrator prompt, then restart Windows and double-click
 `build-all.bat` again), suggests memory settings for WSL, creates its own Ubuntu 24.04 distribution
-(`crdroid17`, you choose the folder - about 350 GB), sets it up and builds. **Then wait about
-4-7 hours** - no need to watch it. With the default test keys it asks nothing more; the build runs
+(`crdroid17`, you choose the folder - about 450 GB), sets it up and builds. **Then wait about
+6-10 hours** - no need to watch it. With the default test keys it asks nothing more; the build runs
 inside tmux with a status bar (current step, elapsed time, disk usage). Close the window any time -
 it keeps running; double-click `build-all.bat` again to see it or to resume after an interruption.
 
@@ -167,7 +168,7 @@ tmux new -s build                    # recommended for the long steps
 bash scripts/04-sync.sh              # source code, ~150 GB         (1-3 h)
 bash scripts/05-keys.sh              # own signing keys - only with SIGNING=own
 bash scripts/06-prepare.sh           # patches, firmware, vendor files
-bash scripts/07-build.sh             # build                        (4-6 h the first time)
+bash scripts/07-build.sh             # build                        (4-5 h the first time)
 bash scripts/08-publish.sh           # optional: upload to your own OTA server
 ```
 
