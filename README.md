@@ -95,7 +95,7 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
 | speaker, microphone, volume keys, local video, YouTube, Spotify, Disney+ (in SD, see below; 45 min without a problem), Netflix | wired headphones, FM radio |
 | camera (rear photo and video with sound, front photo), GPS, compass, NFC | other models / variants (see [requirements](docs/requirements.md)) |
 | display (brightness, auto brightness, rotation, refresh rate), fingerprint sensor, charging, charge control | long-term battery life |
-| Google account and Play Store (MindTheGapps), hotspot (phone on 2.4 GHz Wi-Fi) | OTA updates from an own server (Android 17 needs an extra permission, `06-prepare.sh` adds it - check on the phone pending) |
+| Google account and Play Store (MindTheGapps), hotspot (phone on 2.4 GHz Wi-Fi), OTA updates from an own server (Android 17 needs an extra permission, `06-prepare.sh` adds it) | |
 
 **Known problems:**
 - **Widevine L1 / HD streaming**: with Widevine L1, Disney+ refuses playback ("something went wrong"): the licence is obtained (Widevine L1 works,
