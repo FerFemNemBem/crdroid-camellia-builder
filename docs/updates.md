@@ -36,7 +36,7 @@ and runs the build inside tmux. Keep the window open (minimizing is fine); if yo
 accident, start it again - it re-attaches to the running build. Options for PowerShell:
 `update.ps1 -Build`, `-Force`, `-Distro <name>`.
 
-The distribution name is taken from `WSL_DISTRO` in `config.env` (default `crdroid16`).
+The distribution name is taken from `WSL_DISTRO` in `config.env` (default `crdroid-camellia-16`).
 
 ## When a patch no longer applies
 

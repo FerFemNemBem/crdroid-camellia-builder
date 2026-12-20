@@ -32,7 +32,7 @@ function LibValue($name) {
 $Android = LibValue 'ANDROID_VERSION'
 $SwapGB  = [int](LibValue 'MIN_SWAP_GB')
 $DiskGB  = [int](LibValue 'DISK_GB')
-if (-not $Distro) { $Distro = CfgValue 'WSL_DISTRO' "crdroid$Android" }
+if (-not $Distro) { $Distro = CfgValue 'WSL_DISTRO' "crdroid-camellia-$Android" }
 Write-Host "crdroid-camellia-builder - Android $Android - WSL distribution '$Distro'" -ForegroundColor Cyan
 Write-Host "Repository: $Root"
 

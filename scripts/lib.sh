@@ -21,7 +21,7 @@ OTA_URL=""
 OTA_UPLOAD=""
 OTA_KEEP=3
 MAINTAINER=""
-WSL_DISTRO="crdroid16"
+WSL_DISTRO="crdroid-camellia-16"
 
 CCB_CONFIG=${CCB_CONFIG:-$CCB_ROOT/config.env}
 if [ -f "$CCB_CONFIG" ]; then

@@ -29,7 +29,7 @@ For debugging, maintenance and release work use the skill in
 | `scripts/lib.sh` | defaults, `config.env` loading, derived paths (`SRC`, `BUILDS_DIR`, `LOG_DIR` ...), helpers |
 | `scripts/01..08-*.sh` | setup, check, download, sync, keys, prepare, build, publish |
 | `scripts/build-all.sh` / `update.sh` | complete first build / update check and rebuild |
-| `build-all.bat`, `scripts/windows/` | one double-click on a fresh Windows PC (WSL install, `.wslconfig`, distribution `crdroid16`, setup, build); update wrapper |
+| `build-all.bat`, `scripts/windows/` | one double-click on a fresh Windows PC (WSL install, `.wslconfig`, distribution `crdroid-camellia-16`, setup, build); update wrapper |
 | `manifests/crdroid-16.0/camellia.xml` | local manifest; `manifests/known-good/<tag>.xml` pinned states |
 | `patches/device/` | `git am` patches for the device tree (Widevine L3) |
 | `docs/` | user documentation (English) |
@@ -39,7 +39,7 @@ For debugging, maintenance and release work use the skill in
 `SIGNING=test` (public AOSP test keys; `own` recommended for daily use/OTA, switching needs Format data),
 `WITH_GAPPS=true` (MindTheGapps downloaded, never built in), `WIDEVINE_L3=true`
 (patch 0001 drops liboemcrypto -> Widevine L3; default on because L1 cannot play with the current kernel; set false once the kernel is fixed),
-`OTA_URL` empty, `WSL_DISTRO=crdroid16`. Branch constants (`ANDROID_VERSION`, `CRDROID_BRANCH`, `MANIFEST`,
+`OTA_URL` empty, `WSL_DISTRO=crdroid-camellia-16`. Branch constants (`ANDROID_VERSION`, `CRDROID_BRANCH`, `MANIFEST`,
 `LUNCH_TARGET`, `GAPPS_REPO`, `MIN_SWAP_GB`) are in `lib.sh`.
 `config.env` may have Windows line endings / BOM - `lib.sh` strips them. Users on WSL start in
 `/mnt/c/Users/<name>`; the alias `ccb` (written by `01-setup-host.sh`) jumps into the repository.
