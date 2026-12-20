@@ -38,7 +38,8 @@ or on Ubuntu 24.04 - optionally signed with your own keys and with updates from 
 If you want to see what this guide produces before spending hours on building, take the ready-made
 build of this branch from the [Releases](https://github.com/FerFemNemBem/crdroid-camellia-builder/releases)
 page (tag `android17-r…`): built exactly with this branch and the default settings (public test keys,
-Widevine L3), installed and tested on my phone.
+Widevine L3) on a fresh WSL distribution. crDroid 13.2 from the same scripts, built with my own keys, runs on my phone
+(see [What has been tested](#what-has-been-tested)).
 
 **Complete installation guide - from unlocking the bootloader to the first start, for Windows and
 Linux: [docs/install-example.md](docs/install-example.md)**
