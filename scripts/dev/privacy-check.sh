@@ -36,13 +36,14 @@ for re in "${GENERIC[@]}"; do
 done
 # e-mail addresses other than GitHub noreply / example domains / the license
 out=$(grep -noIE '[A-Za-z0-9._%+-]+@[A-Za-z][A-Za-z0-9-]*(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}' -- "${TEXT_FILES[@]}" 2>/dev/null \
-      | grep -vE '@users\.noreply\.github\.com|@example\.(com|org|invalid)|@anthropic\.com|^LICENSE:')
+      | grep -vE '@users\.noreply\.github\.com|@example\.(com|org|invalid)|@anthropic\.com|^LICENSE:|(^|:)git@(github|gitlab)\.com$')
 [ -n "$out" ] && report "e-mail address:"$'\n'"$out"
 
 if [ -f .private-patterns ]; then
   while IFS= read -r re; do
     [ -z "$re" ] || [[ $re == \#* ]] && continue
-    out=$(grep -niIE -- "$re" "${TEXT_FILES[@]}" 2>/dev/null)
+    # known-good manifests are "repo manifest -r" output of public projects (e.g. crDroid's gitlab.com remote)
+    out=$(grep -HniIE -- "$re" "${TEXT_FILES[@]}" 2>/dev/null | grep -v 'scripts/dev/privacy-check.sh' | grep -vE 'manifests/known-good/[^:]*\.xml:')
     [ -n "$out" ] && report "private pattern '$re':"$'\n'"$out"
   done < .private-patterns
 fi
