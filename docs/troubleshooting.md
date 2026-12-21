@@ -162,6 +162,10 @@ runs on the channel of the phone's own Wi-Fi connection. If your router uses a 5
 in the JSON (use `08-publish.sh`), the URL in the build differs from `OTA_URL` (build and install
 once more), or the phone cannot reach the server (open the JSON URL in the phone's browser).
 
+**Boot loop after `fastboot -w`** - on camellia `fastboot -w` reports success but does not actually
+wipe the data partition. Boot into the recovery (*Volume up + Power*, or `fastboot reboot recovery`)
+and use **Factory reset -> Format data / factory reset** instead.
+
 **Phone does not boot after an update** - after a few failed attempts it switches back to the
 previous slot. Otherwise see [flash.md](flash.md#if-something-goes-wrong).
 
