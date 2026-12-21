@@ -141,6 +141,8 @@ are installed with `adb sideload`** from the recovery (steps 3 and 4). Do not si
    `adb reboot bootloader` needs USB debugging in the running system. Without it (fresh MIUI, a
    phone that does not boot): power off, hold *Volume down + Power* for fastboot mode.
 2. In the recovery: **Factory reset -> Format data / factory reset**, confirm.
+   Do **not** use `fastboot -w` instead: on camellia it reports success but does not wipe the data,
+   and the phone then hangs in a boot loop.
 3. **Apply update -> Apply from ADB**, then on the PC:
 
    ```
