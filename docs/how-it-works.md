@@ -11,7 +11,7 @@ kernel. This builder adds the parts needed to build all of that as crDroid.
 
 | project | why |
 |---|---|
-| `cristidclxvi/android_device_xiaomi_camellia` (`lineage-24.0`) | device tree: partitions, HALs, SELinux, the list of proprietary files, the 10 required patches |
+| `cristidclxvi/android_device_xiaomi_camellia` (`lineage-24.0`) | device tree: partitions, HALs, SELinux, the list of proprietary files, the 12 required patches |
 | `cristidclxvi/android_kernel_xiaomi_camellia` | kernel 4.14 with backports |
 | `cristidclxvi/android_kernel_modules_xiaomi_camellia` | Wi-Fi, Bluetooth and other drivers for that kernel |
 | `LineageOS/android_hardware_mediatek`, `_device_mediatek_sepolicy_vndr`, `_hardware_xiaomi` | shared MediaTek / Xiaomi code |
@@ -38,9 +38,10 @@ only test without a SIM card.
 
 ### Required patches from the device tree
 
-The device tree ships 10 patches for Android projects (three Bluetooth fixes, the Codec2 video
-decoder fix, FM radio, LiveDisplay, sensors, two Wi-Fi fixes and the hotspot following the Wi-Fi
-channel). `06-prepare.sh` applies them; a new patch without a target project in its list stops the
+The device tree ships 12 patches for Android projects (three Bluetooth fixes, the Codec2 video
+decoder fix, FM radio, LiveDisplay, sensors, two Wi-Fi fixes, the hotspot following the Wi-Fi
+channel, wpa_supplicant re-reading the channel list after the country is set (5 GHz DFS channels)
+and a dead default APN removed from `vendor/apn`). `06-prepare.sh` applies them; a new patch without a target project in its list stops the
 script with an error, so nothing is silently left out.
 
 ## Other steps in `06-prepare.sh`

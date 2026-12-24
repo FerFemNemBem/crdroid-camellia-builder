@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 06-prepare.sh - prepare the synced source tree for a camellia build:
 #   A) own device tree patches (patches/device/: Widevine L3, switch WIDEVINE_L3)
-#   B) the required patches in device/xiaomi/camellia/patches/ (10 at the moment)
+#   B) the required patches in device/xiaomi/camellia/patches/ (12 at the moment)
 #   C) the 8 "gold" connectivity firmware files, checked against the SHA-1 in proprietary-files.txt
 #   D) proprietary vendor files extracted from the stock MIUI ROM
 #   E) updater: your own OTA server, only if OTA_URL is set
@@ -60,6 +60,8 @@ declare -A TARGET=(
   [wifi_countrycode_chip_fallback]=packages/modules/Wifi
   [wifi_mtk_configurechip_quirk]=packages/modules/Wifi
   [wifi_softap_share_sta_channel]=packages/modules/Wifi
+  [wifi_supplicant_refresh_stale_channels]=external/wpa_supplicant_8
+  [apn_drop_dead_proxy]=vendor/apn
 )
 # a new patch in the device tree without a target project would silently be missing from the build
 for pf in "$DT"/patches/*.patch; do
