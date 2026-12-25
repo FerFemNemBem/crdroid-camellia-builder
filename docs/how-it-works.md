@@ -27,6 +27,7 @@ Applied by `scripts/06-prepare.sh`, idempotently (already applied ones are detec
 | patch | what |
 |---|---|
 | `0001-camellia-leave-out-liboemcrypto-Widevine-L3` | on by default (`WIDEVINE_L3=true`, switch off with `false`): leaves `liboemcrypto.so` out of the vendor files, so Widevine cannot reach the TEE and falls back to L3. DRM video apps then use the normal decoder instead of the broken secure one and play in SD |
+| `0002-camellia-do-not-ship-the-LineageOS-update-feed-overlay` | always: since 24.0-20261225 the device tree installs an overlay that points the updater at cristidclxvi's LineageOS release feed. crDroid uses the same updater app, so the overlay would replace crDroid's update URL and your own `OTA_URL` with a feed of LineageOS builds. The patch leaves it out |
 
 The patch follows its switch in both directions: switching it off and running `06-prepare.sh` again
 removes it from the device tree (a commit "Remove: ...").

@@ -31,7 +31,7 @@ For debugging, maintenance and release work use the skill in
 | `scripts/build-all.sh` / `update.sh` | complete first build / update check and rebuild |
 | `build-all.bat`, `scripts/windows/` | one double-click on a fresh Windows PC (WSL install, `.wslconfig`, distribution `crdroid-camellia-17`, setup, build); update wrapper |
 | `manifests/crdroid-17.0/camellia.xml` | local manifest; `manifests/known-good/<tag>.xml` pinned states |
-| `patches/device/` | `git am` patches for the device tree (Widevine L3) |
+| `patches/device/` | `git am` patches for the device tree (Widevine L3, no LineageOS updater overlay) |
 | `docs/` | user documentation (English) |
 
 ## Defaults worth knowing

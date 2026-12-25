@@ -1,0 +1,29 @@
+From 674bef4ee6ac50e0943b29ed202e7a787ab0991c Mon Sep 17 00:00:00 2001
+From: FerFemNemBem <74377239+FerFemNemBem@users.noreply.github.com>
+Date: Fri, 25 Dec 2026 07:48:24 +0100
+Subject: [PATCH] camellia: do not ship the LineageOS update feed overlay
+ (crDroid)
+
+UpdaterOverlayCamellia points the Updater at the LineageOS release feed of this
+device tree. crDroid uses the same updater package, so the overlay would replace
+crDroid's own update URL (or the builder's OTA_URL) with a feed of LineageOS
+builds in a format the crDroid updater does not read. Leave the overlay out.
+---
+ device.mk | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/device.mk b/device.mk
+index f2ec728..c9ee7ba 100644
+--- a/device.mk
++++ b/device.mk
+@@ -303,7 +303,6 @@ PRODUCT_PACKAGES += \
+     SystemUIOverlayCamellia \
+     TelephonyOverlayCamellia \
+     TetheringConfigOverlayCamellia \
+-    UpdaterOverlayCamellia \
+     WifiOverlayCamellia
+ 
+ # Sensors
+-- 
+2.43.0
+
