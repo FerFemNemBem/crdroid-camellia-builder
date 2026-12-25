@@ -91,24 +91,25 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
 
 | Works | Not tested |
 |---|---|
-| WLAN, Bluetooth audio (pairing, music, pause/resume, reconnect) | phone calls, SMS, mobile data, VoLTE, dual SIM (on my phone - see the user test below) |
+| WLAN, Bluetooth audio (pairing, music, pause/resume, reconnect) | phone calls, SMS, mobile data, VoLTE, dual SIM (on my phone - see the test by wizm0hit below) |
 | speaker, microphone, volume keys, local video, YouTube, Spotify, Disney+ (in SD, see below; 45 min without a problem), Netflix | wired headphones, FM radio |
 | camera (rear photo and video with sound, front photo), GPS, compass, NFC | other models / variants (see [requirements](docs/requirements.md)) |
 | display (brightness, auto brightness, rotation, refresh rate), fingerprint sensor, charging, charge control | long-term battery life |
 | Google account and Play Store (MindTheGapps), hotspot (phone on 2.4 GHz Wi-Fi), OTA updates from an own server (Android 17 needs an extra permission, `06-prepare.sh` adds it) | |
 
-**Tested by a user** with the ready-made build `android17-r2` on a **Redmi Note 10T 5G (M2103K19I, India)**
+**Tested by [wizm0hit](https://github.com/wizm0hit)** with the ready-made build `android17-r2` on a **Redmi Note 10T 5G (M2103K19I, India)**
 with SIM cards from Jio and Airtel, December 2026 (fresh install):
 
 | Works | Problems |
 |---|---|
-| **5G standalone (SA)** on Jio: mobile data and calls (calls move to LTE and back to 5G afterwards, as on stock MIUI) | 18 W charging not confirmed yet (first check inconclusive) |
+| **5G standalone (SA)** on Jio: mobile data and calls (calls move to LTE and back to 5G afterwards, as on stock MIUI) | none found |
 | **5G NSA** on Airtel, with calls | |
 | **dual SIM**: both SIMs register without a restart; calls, SMS and mobile data on both | |
 | phone calls (incoming and outgoing), SMS (sending and receiving), VoLTE, mobile data on LTE | |
 | Bluetooth earbuds (OPPO Enco 3 Pro), over 30 minutes without a drop | |
+| fast charging (lock screen shows "Charging rapidly") | |
 
-On `android17-r1` the same tester saw no 5G SA (Jio stayed on LTE), one crash of the messaging app
+On `android17-r1` wizm0hit saw no 5G SA (Jio stayed on LTE), one crash of the messaging app
 with a reboot while sending an SMS, and "unavailable" mobile data with two SIM cards. None of this
 happened again on r2, and there were no unexpected reboots.
 
