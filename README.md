@@ -97,14 +97,20 @@ On my own Redmi Note 10 5G Global (M2103K19G), which I use **without a SIM card*
 | display (brightness, auto brightness, rotation, refresh rate), fingerprint sensor, charging, charge control | long-term battery life |
 | Google account and Play Store (MindTheGapps), hotspot (phone on 2.4 GHz Wi-Fi), OTA updates from an own server (Android 17 needs an extra permission, `06-prepare.sh` adds it) | |
 
-**Tested by a user** with the ready-made build `android17-r1` on a **Redmi Note 10T 5G (M2103K19I, India)**
-with SIM cards from Jio and Airtel, December 2026:
+**Tested by a user** with the ready-made build `android17-r2` on a **Redmi Note 10T 5G (M2103K19I, India)**
+with SIM cards from Jio and Airtel, December 2026 (fresh install):
 
 | Works | Problems |
 |---|---|
-| phone calls (incoming and outgoing), SMS (sending and receiving), VoLTE, mobile data on LTE | **no 5G standalone (SA)**: Jio (SA only) stays on LTE, although Jio 5G worked on stock MIUI and crDroid 9/10 on the same phone |
-| **5G NSA** (Airtel) | sending an SMS crashed the messaging app and rebooted the phone once (the SMS was sent); not seen again since |
-| first boot about 34 s | with two SIM cards mobile data showed "unavailable" (may be specific to that phone) |
+| **5G standalone (SA)** on Jio: mobile data and calls (calls move to LTE and back to 5G afterwards, as on stock MIUI) | 18 W charging not confirmed yet (first check inconclusive) |
+| **5G NSA** on Airtel, with calls | |
+| **dual SIM**: both SIMs register without a restart; calls, SMS and mobile data on both | |
+| phone calls (incoming and outgoing), SMS (sending and receiving), VoLTE, mobile data on LTE | |
+| Bluetooth earbuds (OPPO Enco 3 Pro), over 30 minutes without a drop | |
+
+On `android17-r1` the same tester saw no 5G SA (Jio stayed on LTE), one crash of the messaging app
+with a reboot while sending an SMS, and "unavailable" mobile data with two SIM cards. None of this
+happened again on r2, and there were no unexpected reboots.
 
 **Known problems:**
 - **Widevine L1 / HD streaming**: with Widevine L1, Disney+ refuses playback ("something went wrong"): the licence is obtained (Widevine L1 works,
